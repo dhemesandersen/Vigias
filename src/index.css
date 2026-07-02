@@ -30,6 +30,7 @@
   --color-warm-white: #F5F2ED;
 
   --animate-pulse-glow: pulse-glow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-mobile-crossfade: mobile-crossfade 6s ease-in-out infinite;
 
   @keyframes pulse-glow {
     0%, 100% {
@@ -41,6 +42,15 @@
       box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
       border-color: rgba(255, 255, 255, 0.2);
       transform: scale(1.02);
+    }
+  }
+
+  @keyframes mobile-crossfade {
+    0%, 35%, 100% {
+      opacity: 0;
+    }
+    45%, 90% {
+      opacity: 1;
     }
   }
 }

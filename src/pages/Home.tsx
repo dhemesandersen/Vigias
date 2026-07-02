@@ -5,7 +5,7 @@ import { SEO } from "../components/SEO";
 import { homeData } from "../data/home";
 import { DirectBookWidget } from "../components/DirectBookWidget";
 import { FaqSection } from "../components/FaqSection";
-import { Mountain, Leaf, Castle, Star, ShieldCheck, Play, X } from "lucide-react";
+import { Mountain, Leaf, Castle, Star, ShieldCheck, Play, X, ChevronRight } from "lucide-react";
 import { YoutubeBackground } from "../components/YoutubeBackground";
 
 const ctaTranslations = {
@@ -29,6 +29,93 @@ const ctaTranslations = {
     button: "Check availability",
     badgeLine1: "Direct booking",
     badgeLine2: "no intermediaries"
+  }
+};
+
+const commitmentContent = {
+  pt: {
+    badge: "SUSTENTABILIDADE",
+    title: "O compromisso de Vigias com a sustentabilidade traduz-se em decisões concretas:",
+    statement: "O montado em que se integram as casas é a paisagem mais icónica do Alentejo. Não o mostramos como fundo de foto: é o argumento central do porquê de este lugar existir.",
+    linkText: "Saber mais sobre a nossa história",
+    decisions: [
+      {
+        num: "01",
+        title: "Materiais Locais",
+        desc: "Construção e manutenção com pedra do próprio monte, madeira de castanho, barro e a cal tradicional do Alentejo."
+      },
+      {
+        num: "02",
+        title: "Gestão de Água",
+        desc: "Sistema de gestão responsável da água com Certificação Aqua+ para garantir desperdício zero."
+      },
+      {
+        num: "03",
+        title: "Parceiros Regionais",
+        desc: "Os materiais de consumo e de manutenção provêm de produtores locais do norte do Alentejo."
+      },
+      {
+        num: "04",
+        title: "Preservação da Fauna",
+        desc: "Respeito ativo e proteção da vida animal protegida, incluindo a águia imperial e o lince ibérico."
+      }
+    ]
+  },
+  es: {
+    badge: "SOSTENIBILIDAD",
+    title: "El compromiso de Vigias con la sostenibilidad se traduce en decisiones concretas:",
+    statement: "El montado en el que se integran las casas es el paisaje más icónico del Alentejo. No lo mostramos como fondo de foto: es el argumento central de por qué este lugar existe.",
+    linkText: "Saber más sobre nuestra historia",
+    decisions: [
+      {
+        num: "01",
+        title: "Materiales Locales",
+        desc: "Construcción y mantenimiento con piedra del propio monte, madera de castaño, barro y cal tradicional del Alentejo."
+      },
+      {
+        num: "02",
+        title: "Gestión de Agua",
+        desc: "Sistema de gestión responsable del agua con Certificación Aqua+ para garantizar el desperdicio cero."
+      },
+      {
+        num: "03",
+        title: "Socios Regionales",
+        desc: "Los materiales de consumo y mantenimiento provienen de productores locales del norte del Alentejo."
+      },
+      {
+        num: "04",
+        title: "Preservación de Fauna",
+        desc: "Respeto activo y protección de la vida animal protegida, incluyendo el águila imperial y el lince ibérico."
+      }
+    ]
+  },
+  en: {
+    badge: "SUSTAINABILITY",
+    title: "Vigias' commitment to sustainability translates into concrete decisions:",
+    statement: "The cork oak forest (montado) where the houses are integrated is the most iconic landscape of Alentejo. We do not show it as a photo background: it is the central argument of why this place exists.",
+    linkText: "Learn more about our story",
+    decisions: [
+      {
+        num: "01",
+        title: "Local Materials",
+        desc: "Construction and maintenance using stone from the hill itself, chestnut wood, clay, and traditional Alentejo lime."
+      },
+      {
+        num: "02",
+        title: "Water Management",
+        desc: "Responsible water management system with Aqua+ Certification to guarantee zero waste."
+      },
+      {
+        num: "03",
+        title: "Regional Partners",
+        desc: "All consumable and maintenance materials are sourced from local producers in northern Alentejo."
+      },
+      {
+        num: "04",
+        title: "Wildlife Preservation",
+        desc: "Active respect and protection of endangered wildlife, including the imperial eagle and the Iberian lynx."
+      }
+    ]
   }
 };
 
@@ -133,23 +220,28 @@ export function Home({ lang }: { lang: Language }) {
              <Link 
                key={casa.id} 
                to={casa.link} 
-               className="group relative flex-1 hover:flex-[1.5] lg:hover:flex-[1.8] transition-[flex] duration-700 ease-in-out cursor-pointer overflow-hidden min-h-[160px] lg:min-h-0"
+               className="group relative flex-1 lg:hover:flex-[1.5] xl:hover:flex-[1.8] transition-[flex] duration-700 ease-in-out cursor-pointer overflow-hidden min-h-[220px] lg:min-h-0"
              >
                 <img 
                   src={casa.image} 
                   alt={casa.name} 
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out group-hover:opacity-0 brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""}`} 
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out lg:group-hover:opacity-0 brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""}`} 
                 />
                 {casa.hoverImage && (
-                  <img src={casa.hoverImage} alt={casa.name} className={`absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""}`} />
+                  <img 
+                    src={casa.hoverImage} 
+                    alt={casa.name} 
+                    className={`absolute inset-0 w-full h-full object-cover opacity-0 lg:group-hover:opacity-100 transition-opacity duration-700 ease-in-out brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""} animate-[mobile-crossfade_6s_ease-in-out_infinite] lg:animate-none`}
+                    style={{ animationDelay: `${index * 1.5}s` }}
+                  />
                 )}
                 
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/20 to-transparent opacity-50 group-hover:opacity-70 transition-opacity duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/30 to-transparent opacity-60 lg:group-hover:opacity-80 transition-opacity duration-700" />
                 
                 <div className="absolute bottom-0 left-0 w-full p-6 flex flex-col justify-end">
                    <h3 className="font-serif text-2xl text-white mt-1 mb-1">{casa.name}</h3>
-                   <div className="overflow-hidden transition-all duration-700 ease-in-out max-h-0 group-hover:max-h-20 opacity-0 group-hover:opacity-100">
-                     <p className="text-white/80 font-sans text-[11px] mb-2 mt-1 leading-relaxed">{casa.capacity}</p>
+                   <div className="overflow-hidden transition-all duration-700 ease-in-out max-h-24 opacity-100 lg:max-h-0 lg:group-hover:max-h-20 lg:opacity-0 lg:group-hover:opacity-100">
+                     <p className="text-white/85 font-sans text-xs md:text-[13px] mb-2 mt-1 leading-relaxed">{casa.capacity}</p>
                    </div>
                 </div>
              </Link>
@@ -204,6 +296,59 @@ export function Home({ lang }: { lang: Language }) {
                  As Vigias, escondidas na paisagem oculta e montanhosa do Parque Natural da Serra de S. Mamede, integradas no seu fascinante ecossistema de sobreiros e carvalhos. Um parque de 56.061 ha onde coabitam águia imperial ibérica, águia de Bonelli, texugo, raposa, javali e lince ibérico. Além da fauna, o montado alberga lavanda, tomilho, rosmaninho e alecrim, que estabelecem uma simbiose com os sobreiros.
                </p>
              </div>
+         </div>
+      </section>
+
+      {/* Custom Commitment Block - Modern Layout */}
+      <section className="py-24 md:py-32 px-6 md:px-12 bg-[#F5F4F0] border-t border-b border-brand-ink/5 relative overflow-hidden">
+         <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+               {/* Left Column (Sticky) */}
+               <div className="lg:col-span-5 flex flex-col justify-between h-full lg:sticky lg:top-28">
+                  <div>
+                     <span className="text-xs uppercase tracking-[0.25em] font-medium text-brand-olive mb-4 block">
+                        {commitmentContent[lang].badge}
+                     </span>
+                     <h2 className="font-serif text-3xl md:text-4xl text-[#2e2624] font-normal leading-[1.25] mb-6">
+                        {commitmentContent[lang].title}
+                     </h2>
+                     <p className="font-sans font-light text-brand-ink/75 leading-relaxed text-base md:text-lg mb-8 italic">
+                        "{commitmentContent[lang].statement}"
+                     </p>
+                  </div>
+                  
+                  <div className="pt-6 border-t border-brand-ink/10">
+                     <Link 
+                       to={`${r.about}#sustainability`} 
+                       className="group/btn inline-flex items-center gap-2 font-serif text-[15px] text-brand-ink hover:text-brand-olive transition-colors cursor-pointer"
+                     >
+                        <span className="border-b border-brand-ink/30 pb-0.5 group-hover/btn:border-brand-olive transition-colors">
+                           {commitmentContent[lang].linkText}
+                        </span>
+                        <ChevronRight className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" />
+                     </Link>
+                  </div>
+               </div>
+
+               {/* Right Column (Decisions Grid) */}
+               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {commitmentContent[lang].decisions.map((item: { num: string; title: string; desc: string }, idx: number) => (
+                     <div key={idx} className="bg-white border border-brand-ink/5 p-8 flex flex-col justify-between hover:border-brand-olive/20 hover:shadow-xs transition-all duration-300 group rounded-xs">
+                        <div>
+                           <span className="font-mono text-xs text-brand-olive tracking-widest font-semibold block mb-4">
+                              {item.num} /
+                           </span>
+                           <h3 className="font-serif text-xl text-brand-ink font-normal mb-3 group-hover:text-brand-olive transition-colors">
+                              {item.title}
+                           </h3>
+                           <p className="font-sans font-light text-brand-ink/70 leading-relaxed text-sm">
+                              {item.desc}
+                           </p>
+                        </div>
+                     </div>
+                  ))}
+               </div>
+            </div>
          </div>
       </section>
 

@@ -121,7 +121,7 @@ export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }:
       ibeDiv.setAttribute("data-query-room_type_id", roomType);
     }
     ibeDiv.setAttribute("data-mobile_fullscreen", "false");
-    ibeDiv.setAttribute("data-use_parent", "false");
+    ibeDiv.setAttribute("data-use_parent", "true");
 
     container.appendChild(ibeDiv);
 
@@ -350,21 +350,21 @@ export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }:
         .vigias-booking-modal-body {
           flex: 1;
           width: 100%;
-          overflow-y: auto;
+          overflow: hidden;
           background: #ffffff;
-          padding: 16px;
+          padding: 0;
           box-sizing: border-box;
           -webkit-overflow-scrolling: touch;
         }
 
         .vigias-booking-modal-body .ibe {
           width: 100% !important;
-          min-height: 480px !important;
+          height: 100% !important;
         }
 
         .vigias-booking-modal-body iframe {
           width: 100% !important;
-          min-height: 480px !important;
+          height: 100% !important;
           border: 0 !important;
         }
 
@@ -404,7 +404,7 @@ export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }:
           }
           
           .vigias-booking-modal-body {
-            padding: 8px 4px;
+            padding: 0;
           }
 
           .vigias-booking-modal-help-bar {

@@ -48,23 +48,28 @@ export function HousesList({ lang }: { lang: Language }) {
              <Link 
                key={casa.id} 
                to={casa.link} 
-               className="group relative flex-1 hover:flex-[1.5] lg:hover:flex-[1.8] transition-[flex] duration-700 ease-in-out cursor-pointer overflow-hidden min-h-[200px] lg:min-h-0 bg-brand-bg/50"
+               className="group relative flex-1 lg:hover:flex-[1.5] xl:hover:flex-[1.8] transition-[flex] duration-700 ease-in-out cursor-pointer overflow-hidden min-h-[220px] lg:min-h-0 bg-brand-bg/50"
              >
                 <img 
                   src={casa.image} 
                   alt={casa.name} 
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out group-hover:opacity-0 brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""}`} 
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out lg:group-hover:opacity-0 brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""}`} 
                 />
                 {casa.hoverImage && (
-                  <img src={casa.hoverImage} alt={casa.name} className={`absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""}`} />
+                  <img 
+                    src={casa.hoverImage} 
+                    alt={casa.name} 
+                    className={`absolute inset-0 w-full h-full object-cover opacity-0 lg:group-hover:opacity-100 transition-opacity duration-700 ease-in-out brightness-[0.98] contrast-[1.02] saturate-[0.93] sepia-[0.05] ${casa.id === "casa-ocre" ? "lg:object-right object-bottom" : (casa.id === "casa-sol" || casa.id === "casa-gaio") ? "lg:object-center object-bottom" : ""} animate-[mobile-crossfade_6s_ease-in-out_infinite] lg:animate-none`}
+                    style={{ animationDelay: `${index * 1.5}s` }}
+                  />
                 )}
                 
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/20 to-transparent opacity-50 group-hover:opacity-70 transition-opacity duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/30 to-transparent opacity-60 lg:group-hover:opacity-80 transition-opacity duration-700" />
                 
                 <div className="absolute bottom-0 left-0 w-full p-6 flex flex-col justify-end">
                    <h3 className="font-serif text-3xl text-white mt-1 mb-2">{casa.name}</h3>
-                   <div className="overflow-hidden transition-all duration-700 ease-in-out max-h-0 group-hover:max-h-20 opacity-0 group-hover:opacity-100">
-                     <p className="text-white/80 font-sans text-sm mb-2 mt-1 leading-relaxed">{casa.capacity}</p>
+                   <div className="overflow-hidden transition-all duration-700 ease-in-out max-h-24 opacity-100 lg:max-h-0 lg:group-hover:max-h-20 lg:opacity-0 lg:group-hover:opacity-100">
+                     <p className="text-white/85 font-sans text-sm mb-2 mt-1 leading-relaxed">{casa.capacity}</p>
                    </div>
                 </div>
              </Link>

@@ -37,7 +37,7 @@ export function DirectBookWidget({
       ibeDiv.setAttribute("data-query-locale", lang || "pt");
       ibeDiv.setAttribute("data-query-currency", "EUR");
       ibeDiv.setAttribute("data-mobile_fullscreen", "false");
-      ibeDiv.setAttribute("data-use_parent", "false");
+      ibeDiv.setAttribute("data-use_parent", "true");
 
       container.appendChild(ibeDiv);
 
