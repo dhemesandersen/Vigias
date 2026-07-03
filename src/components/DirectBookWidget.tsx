@@ -25,6 +25,23 @@ export function DirectBookWidget({
       const container = containerRef.current;
       if (!container) return;
 
+      // Find any other elements on the entire page with class "ibe" or siteminder/directbook iframes,
+      // and clean them up to prevent duplicate widget rendering during transitions or double renders.
+      const existingIbes = document.querySelectorAll(".ibe");
+      existingIbes.forEach((el) => {
+        if (!container.contains(el)) {
+          el.className = "ibe-expired";
+          el.innerHTML = "";
+        }
+      });
+
+      const existingIframeWidgets = document.querySelectorAll("iframe[src*='direct-book.com'], iframe[src*='siteminder.com']");
+      existingIframeWidgets.forEach((el) => {
+        if (!container.contains(el)) {
+          el.remove();
+        }
+      });
+
       // Clear any pre-existing elements inside the container
       container.innerHTML = "";
 
@@ -41,14 +58,40 @@ export function DirectBookWidget({
 
       container.appendChild(ibeDiv);
 
-      // Load siteminder javascript dynamically
+      // Remove any existing siteminder script tag to avoid duplicate execution
+      const scriptId = "siteminder-ibe-script";
+      const existingScript = document.getElementById(scriptId);
+      if (existingScript) {
+        existingScript.remove();
+      }
+
+      // Load siteminder javascript dynamically (appended globally to document.body)
       const script = document.createElement("script");
+      script.id = scriptId;
       script.src = "https://widget.siteminder.com/ibe.min.js";
       script.async = true;
       script.defer = true;
-      container.appendChild(script);
+      document.body.appendChild(script);
+
+      // Monitor the container and instantly remove any duplicate iframes/widgets
+      // loaded by multiple Siteminder script executions (e.g. from React 18 StrictMode double-rendering or quick page transitions)
+      const observer = new MutationObserver(() => {
+        const iframes = container.querySelectorAll("iframe");
+        if (iframes.length > 1) {
+          for (let i = 1; i < iframes.length; i++) {
+            iframes[i].remove();
+          }
+        }
+      });
+
+      observer.observe(container, { childList: true, subtree: true });
 
       return () => {
+        observer.disconnect();
+        const scriptElem = document.getElementById(scriptId);
+        if (scriptElem) {
+          scriptElem.remove();
+        }
         if (container) {
           container.innerHTML = "";
         }

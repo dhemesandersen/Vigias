@@ -1,39 +1,39 @@
 export const homeData = {
   pt: {
     seo: {
-      title: "Casas de luxo no Alentejo | Vigias · 5 villas exclusivas na Serra de S. Mamede",
-      description: "Cinco casas privadas no Parque Natural Serra de S. Mamede, Alentejo. A 2 horas de Lisboa e 4 horas de Madrid. Luxo silencioso, natureza, design e exclusividade. Reserva direta."
+      title: "Casas de luxo no Alentejo | Vigias · 5 casas privadas na Serra de S. Mamede",
+      description: "Cinco casas privadas no Parque Natural Serra de S. Mamede, Alentejo. A 4 horas de Madrid. Silêncio, natureza e alojamento de luxo sem intermediários. Reserva direta."
     },
     hero: {
-      h1: "Cinco casas com piscina privada no Alentejo. Sem ruido, sem tempo, sem partilha.",
-      subtitle: "Parque Natural Serra de S. Mamede · A 2h de Lisboa e 4h de Madrid",
+      h1: "Cinco casas privadas no Alentejo. Sem ruído, sem itinerários, sem partilhar.",
+      subtitle: "Parque Natural Serra de S. Mamede · A 4 horas de Madrid",
       cta1: "Ver as casas",
       cta2: "Reservar diretamente"
     },
     casas: {
       items: [
         { id: "casa-sol", name: "Casa Sol", capacity: "Para quatro. A mais luminosa. Vistas diretas para o parque.", image: "https://www.vigias.pt/fotos/CASA_SOL/Vigias-LCQ_065.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_SOL/Vigias-LCQ_613.jpg", link: "/pt/casas/casa-sol" },
-        { id: "casa-gaio", name: "Casa Gaio", capacity: "Para dois. Completamente integrada no montado de sobro. Privacidade total.", image: "https://vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_170.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_107.jpg", link: "/pt/casas/casa-gaio" },
+        { id: "casa-gaio", name: "Casa Gaio", capacity: "Para dois. Completamente integrada no sobreiral. Privacidade total.", image: "https://vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_170.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_107.jpg", link: "/pt/casas/casa-gaio" },
         { id: "casa-cal", name: "Casa Cal", capacity: "Para seis. Arquitetura tradicional alentejana. Cal branca e luz filtrada.", image: "https://www.vigias.pt/fotos/CASA_CAL/IMG_3149.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_CAL/IMG_2769.jpg", link: "/pt/casas/casa-cal" },
-        { id: "casa-feto", name: "Casa Feto", capacity: "Para quatro. Num ponto alto, isolado e sereno da herdade. Horizonte sem cortes.", image: "https://vigias.pt/fotos/CASA_FETO/CASA_FETO00001.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_FETO/CASA_FETO00009.jpg", link: "/pt/casas/casa-feto" },
+        { id: "casa-feto", name: "Casa Feto", capacity: "Para quatro. Num ponto alto, isolado e sereno da herdade. Horizonte sem limites.", image: "https://vigias.pt/fotos/CASA_FETO/CASA_FETO00001.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_FETO/CASA_FETO00009.jpg", link: "/pt/casas/casa-feto" },
         { id: "casa-ocre", name: "Casa Ocre", capacity: "Para cinco. A casa-mãe. Tons terra e grande abertura para a paisagem.", image: "https://vigias.pt/fotos/CASA_OCRE/CASA_OCRE00_MilkyWay_photography.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00011.jpg", link: "/pt/casas/casa-ocre" }
       ]
     },
     envolvente: {
-      title: "A envolvente",
-      text: "Parque Natural Serra de S. Mamede, 56.000 ha, Marvão a 15 min e céu sem poluição luminosa."
+      title: "O entorno",
+      text: "Parque Natural Serra de S. Mamede, 56.000 ha, Marvão a 20 min e céu sem poluição luminosa."
     },
     reviews: {
-      title: "O que dizem quem nos visita",
+      title: "O que dizem os que já estiveram",
       items: [
-        { name: "Luísa", from: "Google", text: "Um verdadeiro paraíso de paz e silêncio absoluto. A casa está perfeitamente integrada na natureza e a piscina privativa é maravilhosa. Privacidade e descanso total!" },
-        { name: "Diogo", from: "Google", text: "Arquitetura minimalista fantástica e conforto excecional em cada detalhe. O acolhimento da Isabel e do Francisco foi fantástico, fazem-nos sentir verdadeiramente em casa. Mal podemos esperar por voltar!" },
-        { name: "Catarina", from: "Google", text: "O verdadeiro luxo do silêncio. Acordar e desfrutar da vista desimpedida sobre o montado. À noite, o céu estrelado é inesquecível." }
+        { name: "Maria T.", from: "Madrid", text: "Chegamos com pressa. Saímos sem ela." },
+        { name: "Andrés G.", from: "Barcelona", text: "Nunca tinha ouvido tanto silêncio. A Casa Feto é irrepetível." },
+        { name: "Isabel M.", from: "Valencia", text: "A quatro horas de Madrid e a outro ritmo de vida." }
       ]
     },
     sustentabilidade: {
-      title: "Sustentabilidade",
-      text: "Materiais locais, gestão cuidada de água, fauna e flora protegidas, apoio a produtores locais e ausência de luz artificial exterior."
+      title: "Um lugar que cuida o que tem",
+      text: "As Vigias fazem parte do Parque Natural Serra de S. Mamede, um dos espaços naturais mais importantes da Península Ibérica. O compromisso das Vigias com a sustentabilidade traduz-se em decisões concretas: materiais locais na construção e manutenção das casas, gestão responsável da água, apoio a produtores da zona e respeito ativo pela fauna do parque. O montado onde se integram as casas é a paisagem mais icónica do Alentejo. Sobreiros, azinheiras e uma biodiversidade que inclui espécies protegidas como a águia imperial ibérica e o lince ibérico."
     },
     faq: {
       title: "Questões Frequentes sobre Vigias",
@@ -48,7 +48,7 @@ export const homeData = {
         { q: "Estas casas são indicadas para famílias?", a: "As casas Sol, Feto, Ocre e Cal são muito requisitadas por famílias devido às suas cozinhas equipadas para refeições em conjunto, espaços amplos, segurança envolvente e ambientes propícios a criar laços em plena natureza." }
       ]
     },
-    seoText: "As Vigias reúnem design e exclusividade no Norte Alentejano, criando uma experiência de alojamento premium com piscinas privadas e contacto direto com a natureza.",
+    seoText: "As Vigias são um conjunto de cinco casas de alojamento exclusivo no norte do Alentejo, dentro do Parque Natural Serra de S. Mamede. A 4 horas de Madrid e de outras cidades do centro e sul de Espanha, oferece alojamento rural de luxo em casas independentes com total privacidade. Perto de Marvão, Castelo de Vide e Portalegre.",
   },
   es: {
     seo: {

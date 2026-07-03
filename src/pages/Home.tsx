@@ -10,8 +10,8 @@ import { YoutubeBackground } from "../components/YoutubeBackground";
 
 const ctaTranslations = {
   pt: {
-    title: "Reserve a sua estadia",
-    description: "Consulte disponibilidade em tempo real e reserve diretamente connosco, sem intermediários.",
+    title: "Reserva direta. Sem intermediários.",
+    description: "Ao reservar aqui obtém o melhor preço disponível e fala diretamente com quem trata das casas.",
     button: "Verificar disponibilidade",
     badgeLine1: "Reserva direta",
     badgeLine2: "sem intermediários"
@@ -35,29 +35,24 @@ const ctaTranslations = {
 const commitmentContent = {
   pt: {
     badge: "SUSTENTABILIDADE",
-    title: "O compromisso de Vigias com a sustentabilidade traduz-se em decisões concretas:",
-    statement: "O montado em que se integram as casas é a paisagem mais icónica do Alentejo. Não o mostramos como fundo de foto: é o argumento central do porquê de este lugar existir.",
-    linkText: "Saber mais sobre a nossa história",
+    title: "Um lugar que cuida o que tem",
+    statement: "As Vigias fazem parte do Parque Natural Serra de S. Mamede, um dos espaços naturais mais importantes da Península Ibérica. O compromisso das Vigias com a sustentabilidade traduz-se em decisões concretas: materiais locais na construção e manutenção das casas, gestão responsável da água, apoio a produtores da zona e respeito ativo pela fauna do parque. O montado onde se integram as casas é a paisagem mais icónica do Alentejo. Sobreiros, azinheiras e uma biodiversidade que inclui espécies protegidas como a águia imperial ibérica e o lince ibérico.",
+    linkText: "Conhecer a nossa filosofia",
     decisions: [
       {
         num: "01",
-        title: "Materiais Locais",
+        title: "Materiais locais",
         desc: "Construção e manutenção com pedra do próprio monte, madeira de castanho, barro e a cal tradicional do Alentejo."
       },
       {
         num: "02",
-        title: "Gestão de Água",
-        desc: "Sistema de gestão responsável da água com Certificação Aqua+ para garantir desperdício zero."
+        title: "Fauna protegida na herdade",
+        desc: "Respeito ativo e proteção da vida animal protegida, incluindo a águia imperial ibérica e o lince ibérico."
       },
       {
         num: "03",
-        title: "Parceiros Regionais",
-        desc: "Os materiais de consumo e de manutenção provêm de produtores locais do norte do Alentejo."
-      },
-      {
-        num: "04",
-        title: "Preservação da Fauna",
-        desc: "Respeito ativo e proteção da vida animal protegida, incluindo a águia imperial e o lince ibérico."
+        title: "Sem luz artificial no exterior",
+        desc: "Ausência de iluminação artificial exterior para preservar a escuridão do céu noturno e o descanso da fauna."
       }
     ]
   },
@@ -194,10 +189,10 @@ export function Home({ lang }: { lang: Language }) {
             <iframe 
               src={
                 lang === 'pt' 
-                ? "https://www.youtube.com/embed/yWMFi3b5oOg?autoplay=1&rel=0&modestbranding=1" 
+                ? "https://www.youtube-nocookie.com/embed/yWMFi3b5oOg?autoplay=1&rel=0&modestbranding=1" 
                 : lang === 'es'
-                ? "https://www.youtube.com/embed/gp3L3MIr1Nk?autoplay=1&rel=0&modestbranding=1"
-                : "https://www.youtube.com/embed/-uBa-MJf4RY?autoplay=1&rel=0&modestbranding=1"
+                ? "https://www.youtube-nocookie.com/embed/gp3L3MIr1Nk?autoplay=1&rel=0&modestbranding=1"
+                : "https://www.youtube-nocookie.com/embed/-uBa-MJf4RY?autoplay=1&rel=0&modestbranding=1"
               }
               className="w-full h-full border-0 absolute inset-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -211,9 +206,17 @@ export function Home({ lang }: { lang: Language }) {
       {/* Bloco 2 - Casas */}
       <section className="py-24 px-6 md:px-12 bg-brand-bg">
         <div className="max-w-7xl mx-auto mb-12 text-center">
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-brand-ink leading-tight">
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-brand-ink leading-tight mb-4">
             {lang === 'pt' ? 'As cinco casas das Vigias' : lang === 'es' ? 'Las cinco casas de las Vigias' : 'The five houses of Vigias'}
           </h2>
+          <p className="text-brand-ink/70 max-w-2xl mx-auto text-sm md:text-base font-light font-sans leading-relaxed">
+            {lang === 'pt' 
+              ? 'Cada casa é independente. Capacidades distintas, o mesmo entorno. As cinco partilham o acesso aos trilhos e às vigias do monte.'
+              : lang === 'es'
+              ? 'Cada casa es independiente. Capacidades distintas, el mismo entorno. Las cinco comparten el acceso a los senderos y a las vigías del monte.'
+              : 'Each house is independent. Different capacities, the same surroundings. All five share access to the trails and the estate\'s lookouts.'
+            }
+          </p>
         </div>
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-4 h-[auto] lg:h-[65vh] min-h-[500px]">
           {data.casas.items.map((casa, index) => (
@@ -312,14 +315,22 @@ export function Home({ lang }: { lang: Language }) {
                      <h2 className="font-serif text-3xl md:text-4xl text-[#2e2624] font-normal leading-[1.25] mb-6">
                         {commitmentContent[lang].title}
                      </h2>
-                     <p className="font-sans font-light text-brand-ink/75 leading-relaxed text-base md:text-lg mb-8 italic">
-                        "{commitmentContent[lang].statement}"
-                     </p>
+                     {lang === 'pt' ? (
+                       <div className="space-y-4 font-sans font-light text-brand-ink/75 leading-relaxed text-sm md:text-base mb-8 text-left">
+                         <p>As Vigias fazem parte do Parque Natural Serra de S. Mamede, um dos espaços naturais mais importantes da Península Ibérica.</p>
+                         <p>O compromisso das Vigias com a sustentabilidade traduz-se em decisões concretas: materiais locais na construção e manutenção das casas, gestão responsável da água, apoio a produtores da zona e respeito ativo pela fauna do parque.</p>
+                         <p>O montado onde se integram as casas é a paisagem mais icónica do Alentejo. Sobreiros, azinheiras e uma biodiversidade que inclui espécies protegidas como a águia imperial ibérica e o lince ibérico.</p>
+                       </div>
+                     ) : (
+                       <p className="font-sans font-light text-brand-ink/75 leading-relaxed text-base md:text-lg mb-8 italic">
+                          "{commitmentContent[lang].statement}"
+                       </p>
+                     )}
                   </div>
                   
                   <div className="pt-6 border-t border-brand-ink/10">
                      <Link 
-                       to={`${r.about}#sustainability`} 
+                       to={r.about} 
                        className="group/btn inline-flex items-center gap-2 font-serif text-[15px] text-brand-ink hover:text-brand-olive transition-colors cursor-pointer"
                      >
                         <span className="border-b border-brand-ink/30 pb-0.5 group-hover/btn:border-brand-olive transition-colors">
@@ -404,6 +415,31 @@ export function Home({ lang }: { lang: Language }) {
                      </div>
                   </div>
                </div>
+               
+               {lang === 'pt' && (
+                  <div className="pt-6 mt-8 border-t border-brand-ink/10 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3 text-xs text-brand-ink/70">
+                     <a 
+                       href="https://wa.me/351936721199" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       className="hover:text-brand-olive transition-colors flex items-center gap-1.5 font-medium uppercase tracking-wider text-[10px]"
+                     >
+                        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-emerald-600" xmlns="http://www.w3.org/2000/svg">
+                           <path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.761.459 3.475 1.332 4.992L2 22l5.163-1.355a9.95 9.95 0 0 0 4.843 1.253h.005c5.507 0 9.988-4.482 9.988-9.992C22 6.482 17.518 2 12.012 2zm4.7 13.924c-.206.581-1.028 1.127-1.42 1.182-.392.054-.871.077-1.426-.103-.343-.111-.787-.27-1.684-.666-3.83-1.685-6.23-5.59-6.421-5.845-.192-.255-1.545-2.053-1.545-3.918 0-1.865.98-2.78 1.331-3.14.351-.361.762-.451 1.015-.451.253 0 .506.004.726.015.228.01.53-.04.825.67.311.751 1.063 2.593 1.156 2.783.093.19.155.412.031.66-.124.248-.186.413-.371.63-.186.216-.392.483-.562.65-.19.186-.392.39-.17.773.223.38.99 1.63 2.126 2.642 1.463 1.303 2.693 1.706 3.076 1.896.383.19.61.16.837-.103.227-.263.98-1.139 1.242-1.526.262-.386.525-.32.885-.186.36.134 2.29.1.08 2.414 1.139 2.532.113.118.227.186.413.391.227.206.18.598-.026 1.179z" />
+                        </svg>
+                        <span>Tem dúvidas? Escreva-nos pelo WhatsApp</span>
+                     </a>
+                     <span className="hidden sm:inline text-brand-ink/30">•</span>
+                     <a 
+                       href="https://www.booking.com/hotel/pt/casa-da-vigia.pt-pt.html?aid=318615&label=Portuguese_Portugal_PT_PT_29562095185-fz7ZSwfgKAwgr6pNdcjmEwS813057965974%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi55497991662%3Atikwl-301940204048%3Alp9219998%3Ali%3Adec%3Adm%3Aag29562095185%3Acmp340207825&sid=17825383f18ceda73b6673d7d6182d50&dest_id=-2168862&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1783068522&srpvid=cfeb3df2da310213&type=total&ucfs=1&" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       className="hover:text-brand-olive transition-colors underline decoration-brand-ink/30 uppercase tracking-wider text-[10px]"
+                     >
+                        Também pode reservar através do Booking
+                     </a>
+                  </div>
+               )}
             </div>
 
             {/* Painel Direito - Imagem Panorâmica */}
@@ -425,7 +461,7 @@ export function Home({ lang }: { lang: Language }) {
       {/* Bloco 7 - Texto SEO */}
       <section className="py-12 px-12 bg-brand-bg">
           <div className="max-w-7xl mx-auto text-center">
-              <p className="text-[10px] text-brand-ink/40 max-w-4xl mx-auto">
+              <p className="text-sm text-brand-ink/50 max-w-4xl mx-auto font-light leading-relaxed font-sans">
                  {data.seoText}
               </p>
           </div>

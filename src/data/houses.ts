@@ -3,20 +3,26 @@ export const houseData = {
     "casa-sol": {
       seo: {
         title: "Casa Sol · Villa privada de luxo no Alentejo | Vigias",
-        description: "Casa Sol, villa para quatro pessoas no Parque Natural Serra de S. Mamede. Duas suites, lareira de duas faces, luz do sul. A 2 horas de Lisboa, 4 horas de Madrid. Reserva direta."
+        description: "Casa Sol, villa para quatro pessoas no Parque Natural Serra de S. Mamede. Duas suites, lareira de duas faces, luz do sul. A 4 horas de Madrid. Reserva direta."
       },
       h1: "Casa Sol",
-      h2: "Villa privada com piscina para quatro no Norte Alentejano",
+      h2: "Villa privada para quatro no Alentejo norte",
       capacity: "Capacidade 4 pessoas",
       features: "2 suites, uma com banheira. Lareira de duas faces. Terraço com vistas. Piscina privada. Cozinha equipada. WiFi. Estada mínima 2 noites.",
+      paragraphs: [
+        "Casa Sol é uma casa privada para quatro pessoas, aberta para a paisagem com luz, amplitude e calma. As suas grandes janelas, as duas suites e a lareira de duas faces criam uma experiência pensada para partilhar sem perder intimidade. Uma das suites tem ainda banheira, para prolongar o descanso com uma dimensão ainda mais sensorial.",
+        "Orientada a sul, a luz chega cedo e fica até ao pôr do sol. O exterior faz parte de cada estada: o terraço olha diretamente para o Parque Natural Serra de S. Mamede, onde a linha entre interior e exterior desaparece.",
+        "Para grupos de quatro que valorizam o espaço próprio. Sem zonas partilhadas, sem horários, sem vizinhos."
+      ],
       fichaTecnica: [
         { label: "Capacidade", value: "4 pessoas" },
         { label: "Tipologia", value: "2 Suites (uma com banheira independente)" },
-        { label: "Casas de Banho", value: "2 privativas + 1 serviço" },
         { label: "Piscina", value: "Piscina privada e ampla" },
         { label: "Conforto", value: "Ar condicionado e Lareira de duas faces" },
-        { label: "Cozinha", value: "Luz natural e totalmente equipada" },
-        { label: "Internet", value: "Wi-Fi (Starlink)" }
+        { label: "Cozinha", value: "Totalmente equipada" },
+        { label: "Internet", value: "Wi-Fi (Starlink)" },
+        { label: "Terraço", value: "Terraço com vistas para o parque" },
+        { label: "Estada mínima", value: "2 noites" }
       ],
       images: [
         "https://www.vigias.pt/fotos/CASA_SOL/Vigias-LCQ_065.jpg",
@@ -39,9 +45,14 @@ export const houseData = {
         description: "Casa Gaio, loft privado para duas pessoas no montado do Parque Natural Serra de S. Mamede. Janelas, lareira suspensa, banheira. Reserva direta."
       },
       h1: "Casa Gaio",
-      h2: "Loft privado com piscina para dois, completely integrado no montado",
+      h2: "Loft privado para dois, completamente integrado no sobreiral",
       capacity: "Capacidade 2 pessoas",
       features: "Estúdio/loft. Lareira suspensa. Banheira. Janelas do chão ao teto. Piscina privada. Cozinha equipada. WiFi. Estada mínima 2 noites.",
+      paragraphs: [
+        "Casa Gaio é um loft privado para duas pessoas, completamente envolto pela natureza. Um espaço íntimo, sereno e aberto para a paisagem, onde cada elemento foi pensado para desligar de verdade. As grandes janelas, a lareira suspensa, a banheira e o silêncio do entorno tornam a estada numa experiência quente e essencial.",
+        "O gaio é o nome do pássaro mais ruidoso do sobreiral. Paradoxalmente, aqui tudo é silêncio. A casa está completamente integrada no sobreiral: as árvores rodeiam a estrutura e o interior parece uma extensão do bosque.",
+        "Para duas pessoas que procuram privacidade total. Sem nada a mais. A casa mais íntima da herdade."
+      ],
       fichaTecnica: [
         { label: "Capacidade", value: "2 pessoas" },
         { label: "Tipologia", value: "Loft em open-space" },
@@ -67,13 +78,17 @@ export const houseData = {
       ]
     },
     "casa-cal": {
-      seo: { title: "Casa Cal · Villa com piscina privada para seis no Alentejo | Vigias", description: "Casa Cal, villa privada para seis pessoas. Arquitetura e design moderno..." },
-      h1: "Casa Cal", h2: "Villa privada com piscina para seis no Norte Alentejano.",
+      seo: { title: "Casa Cal · Villa privada para seis no Alentejo | Vigias", description: "Casa Cal, villa privada para seis pessoas. Arquitetura tradicional alentejana, duas suites, zona de beliches, lareira suspensa. Parque Natural Serra de S. Mamede." },
+      h1: "Casa Cal", h2: "Villa privada para seis no norte do Alentejo",
       capacity: "Capacidade 6 pessoas", features: "2 suites + mezanine. Lareira suspensa. Piscina privada. Cozinha totalmente equipada. WiFi.",
+      paragraphs: [
+        "Casa Cal é uma casa privada para seis pessoas, onde a arquitetura e a paisagem dialogam com naturalidade. Os seus materiais, a sua luz e a sua proporção criam uma experiência de descanso sóbria, serena e profundamente ligada ao entorno. Com duas suites, uma zona com beliches e lareira suspensa, Casa Cal combina conforto, design e natureza numa mesma escapada.",
+        "No Alentejo, a cal não é só um acabamento. É uma maneira de entender o calor, a luz e o tempo. As fachadas brancas refletem o sol do verão e absorvem o calor do inverno.",
+        "Para grupos de seis que valorizam a beleza essencial e o tempo sem pressa."
+      ],
       fichaTecnica: [
         { label: "Capacidade", value: "6 pessoas" },
-        { label: "Tipologia", value: "2 Suites + Mezanine" },
-        { label: "Casas de Banho", value: "2 casas de banho, sendo uma com banheira" },
+        { label: "Tipologia", value: "2 Suites (sendo uma com banheira) + Mezanine" },
         { label: "Piscina", value: "Piscina privada e ampla" },
         { label: "Conforto", value: "Ar condicionado, lareira suspensa e piso radiante" },
         { label: "Cozinha", value: "Totalmente equipada" },
@@ -93,17 +108,21 @@ export const houseData = {
       ]
     },
     "casa-feto": {
-      seo: { title: "Casa Feto · Villa com piscina privada para quatro num ponto alto do Alentejo | Vigias", description: "..." },
-      h1: "Casa Feto", h2: "Villa privada com piscina para quatro num ponto alto rodeada de carvalhos e sobreiros.",
+      seo: { title: "Casa Feto · Villa privada para quatro num ponto alto do Alentejo | Vigias", description: "Casa Feto, villa privada para quatro pessoas num ponto isolado do Parque Natural Serra de S. Mamede. Duas suites, horizonte desimpedido. A 4h de Madrid." },
+      h1: "Casa Feto", h2: "Villa privada para quatro num ponto alto, isolado e sereno da herdade",
       capacity: "Capacidade 4 pessoas", features: "2 suites. Janelas com vistas.",
+      paragraphs: [
+        "Casa Feto é uma casa privada para quatro pessoas, situada no ponto mais alto e isolado da herdade. As suas grandes janelas e as suas duas suites tornam-na num convite a abrandar o ritmo e a viver o exterior com calma. Aqui, o horizonte, o ar limpo e a relação com a natureza fazem parte da experiência diária.",
+        "O feto que dá nome à casa cresce entre as rochas do monte. Há que encontrá-la. Esse pequeno caminho pelo parque faz parte da chegada.",
+        "Para quem prefere que o entorno seja o argumento principal da estada. A mais recôndita das cinco."
+      ],
       fichaTecnica: [
         { label: "Capacidade", value: "4 pessoas" },
-        { label: "Tipologia", value: "2 Suites independentes" },
-        { label: "Casas de Banho", value: "2 com acesso ao exterior" },
-        { label: "Piscina", value: "Piscina privada e ampla" },
-        { label: "Conforto", value: "Ar condicionado" },
-        { label: "Cozinha", value: "Totalmente equipada" },
-        { label: "Internet", value: "Wi-Fi" }
+        { label: "Tipologia", value: "2 suites" },
+        { label: "Janelas", value: "Janelas com vistas para o horizonte" },
+        { label: "Cozinha", value: "Cozinha equipada" },
+        { label: "Internet", value: "WiFi" },
+        { label: "Estada mínima", value: "2 noites" }
       ],
       images: [
         "https://www.vigias.pt/fotos/CASA_FETO/CASA_FETO00048.jpg",
@@ -119,20 +138,23 @@ export const houseData = {
       ]
     },
     "casa-ocre": {
-      seo: { title: "Casa Ocre · A casa-mãe das Vigias · Villa com piscina para cinco no Alentejo", description: "..." },
-      h1: "Casa Ocre", h2: "A nossa casa de família. Villa privada de grandes dimensões, ideal para cinco hóspedes.",
+      seo: { title: "Casa Ocre · A casa-mãe das Vigias · Villa para cinco no Alentejo", description: "Casa Ocre, a casa principal das Vigias. Villa privada para cinco pessoas com mezanino, duas casas de banho e grande abertura para o horizonte. Alentejo norte." },
+      h1: "Casa Ocre", h2: "A casa-mãe das Vigias. Villa privada para cinco no Alentejo",
       capacity: "Capacidade 5 pessoas", features: "2 quartos + mezanine.",
+      paragraphs: [
+        "Casa Ocre é a casa-mãe das Vigias. Uma casa privada para cinco pessoas, com uma atmosfera mais quente, ampla e acolhedora, onde o design contemporâneo se abre para a paisagem com naturalidade. Os seus dois quartos, o mezanino, as duas casas de banho e a grande abertura para o horizonte criam uma experiência de descanso com carácter e conforto.",
+        "O ocre das suas paredes vem da terra do próprio Alentejo. A cor não é uma decisão de design: é o resultado de usar o que existe no sítio.",
+        "Para cinco pessoas que querem viver o Alentejo com calma, personalidade e tempo lento."
+      ],
       fichaTecnica: [
         { label: "Capacidade", value: "5 pessoas" },
-        { label: "Tipologia", value: "T2 + Mezanine" },
-        { label: "Casas de Banho", value: "2 na casa principal, 1 no anexo de serviço" },
-        { label: "Piscina", value: "Piscina privada e ampla de água salgada" },
-        { label: "Conforto", value: "Ar condicionado e Lareira" },
-        { label: "Cozinha", value: "Totalmente equipada" },
-        { label: "Internet", value: "Wi-Fi" }
+        { label: "Tipologia", value: "2 quartos + mezanino" },
+        { label: "Janelas", value: "Grande abertura para o horizonte" },
+        { label: "Cozinha", value: "Cozinha equipada" },
+        { label: "Internet", value: "WiFi" },
+        { label: "Estada mínima", value: "2 noites" }
       ],
       images: [
-        "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE03_steady.png",
         "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00002.jpg",
         "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00011.jpg"
       ],
@@ -170,8 +192,14 @@ export const houseData = {
     },
     "casa-gaio": {
       seo: { title: "Casa Gaio · Loft privado en Alentejo | Vigias", description: "Casa Gaio, loft privado para dos personas..." },
-      h1: "Casa Gaio", h2: "Loft privado con piscina para dos, completamente integrado en el montado",
-      capacity: "Capacidad 2 personas", features: "Estudio/loft. Piscina privada.", images: [
+      h1: "Casa Gaio", h2: "Loft privado para dos, completamente integrado en el alcornocal",
+      capacity: "Capacidad 2 personas", features: "Estudio/loft. Piscina privada.",
+      paragraphs: [
+        "Casa Gaio es un loft privado para dos personas, completamente envuelto por la naturaleza. Un espacio íntimo, sereno y abierto al paisaje, donde cada elemento fue pensado para desconectar de verdad. Los grandes ventanales, la chimenea suspendida, la bañera y el silencio del entorno hacen de la estancia una experiencia cálida y esencial.",
+        "El arrendajo (gaio) es el nombre del pájaro más ruidoso del alcornocal. Paradójicamente, aquí todo es silencio. La casa está completamente integrada en el alcornocal: los árboles rodean la estructura y el interior parece una extensión del bosque.",
+        "Para dos personas que buscan privacidad total. Sin nada de más. La casa más íntima de la finca."
+      ],
+      images: [
          "https://www.vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_159.jpg",
          "https://www.vigias.pt/fotos/CASA_GAIO/CASA_GAIO00002.jpg"
       ], galleryImages: [
@@ -208,7 +236,6 @@ export const houseData = {
          "https://www.vigias.pt/fotos/CASA_FETO/CASA_FETO00029.jpg"
       ] },
     "casa-ocre": { seo: { title: "Casa Ocre", description: "" }, h1: "Casa Ocre", h2: "", capacity: "", features: "", images: [
-         "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE03_steady.png",
          "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00002.jpg",
          "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00011.jpg"
       ], galleryImages: [
@@ -243,8 +270,14 @@ export const houseData = {
     },
     "casa-gaio": {
       seo: { title: "Casa Gaio · Private loft in Alentejo | Vigias", description: "Casa Gaio, private loft for two people..." },
-      h1: "Casa Gaio", h2: "Private loft with pool for two, seamlessly integrated into nature",
-      capacity: "Capacity 2 people", features: "Studio/loft. Private pool.", images: [
+      h1: "Casa Gaio", h2: "Private loft for two, completely integrated into the cork oak forest",
+      capacity: "Capacity 2 people", features: "Studio/loft. Private pool.",
+      paragraphs: [
+        "Casa Gaio is a private loft for two people, completely enveloped by nature. An intimate, serene space open to the landscape, where every element was designed to truly disconnect. The large windows, suspended fireplace, bathtub, and surrounding silence turn the stay into a warm and essential experience.",
+        "The jay (gaio) is the name of the loudest bird in the cork oak forest. Paradoxically, everything here is silent. The house is fully integrated into the cork oak forest: the trees surround the structure and the interior feels like an extension of the woods.",
+        "For two people seeking total privacy. Without anything extra. The most intimate house of the estate."
+      ],
+      images: [
          "https://www.vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_159.jpg",
          "https://www.vigias.pt/fotos/CASA_GAIO/CASA_GAIO00002.jpg"
       ], galleryImages: [
@@ -281,7 +314,6 @@ export const houseData = {
          "https://www.vigias.pt/fotos/CASA_FETO/CASA_FETO00029.jpg"
       ] },
     "casa-ocre": { seo: { title: "Casa Ocre", description: "" }, h1: "Casa Ocre", h2: "", capacity: "", features: "", images: [
-         "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE03_steady.png",
          "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00002.jpg",
          "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00011.jpg"
       ], galleryImages: [

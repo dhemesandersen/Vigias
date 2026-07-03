@@ -22,7 +22,7 @@ export function YoutubeBackground({
   className = "",
   style = {},
 }: YoutubeBackgroundProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const playerRef = useRef<any>(null);
   const [apiLoaded, setApiLoaded] = useState(false);
   const checkIntervalRef = useRef<any>(null);
@@ -65,9 +65,28 @@ export function YoutubeBackground({
     };
   }, []);
 
+  // Inject a small style block to make sure the iframe always fills the container and respects absolute positioning
+  useEffect(() => {
+    const styleEl = document.createElement("style");
+    styleEl.innerHTML = `
+      .yt-bg-container iframe {
+        width: 100% !important;
+        height: 100% !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        pointer-events: none !important;
+      }
+    `;
+    document.head.appendChild(styleEl);
+    return () => {
+      document.head.removeChild(styleEl);
+    };
+  }, []);
+
   // Initialize player when API is loaded
   useEffect(() => {
-    if (!apiLoaded || !containerRef.current) return;
+    if (!apiLoaded || !container) return;
 
     let timeUpdateInterval: any = null;
 
@@ -80,9 +99,12 @@ export function YoutubeBackground({
     child.style.position = "absolute";
     child.style.top = "0";
     child.style.left = "0";
-    containerRef.current.appendChild(child);
+    container.appendChild(child);
 
     playerRef.current = new window.YT.Player(elementId, {
+      width: "100%",
+      height: "100%",
+      host: "https://www.youtube-nocookie.com",
       videoId,
       playerVars: {
         autoplay: 1,
@@ -96,6 +118,8 @@ export function YoutubeBackground({
         disablekb: 1,
         fs: 0,
         start: startSeconds,
+        enablejsapi: 1,
+        origin: window.location.origin,
         ...(endSeconds ? { end: endSeconds } : {}),
       },
       events: {
@@ -116,11 +140,14 @@ export function YoutubeBackground({
           }
         },
         onStateChange: (event: any) => {
-          if (event.data === window.YT.PlayerState.ENDED) {
+          const ended = window.YT?.PlayerState?.ENDED ?? 0;
+          const paused = window.YT?.PlayerState?.PAUSED ?? 2;
+          
+          if (event.data === ended) {
             event.target.seekTo(startSeconds);
             event.target.playVideo();
           }
-          if (event.data === window.YT.PlayerState.PAUSED) {
+          if (event.data === paused) {
             event.target.playVideo();
           }
         },
@@ -138,16 +165,16 @@ export function YoutubeBackground({
           console.error(e);
         }
       }
-      if (containerRef.current) {
-        containerRef.current.innerHTML = "";
+      if (container) {
+        container.innerHTML = "";
       }
     };
-  }, [apiLoaded, videoId, startSeconds, endSeconds]);
+  }, [apiLoaded, container, videoId, startSeconds, endSeconds]);
 
   return (
     <div
-      ref={containerRef}
-      className={`absolute overflow-hidden pointer-events-none select-none ${className}`}
+      ref={setContainer}
+      className={`absolute overflow-hidden pointer-events-none select-none yt-bg-container ${className}`}
       style={{
         ...style,
       }}

@@ -30,22 +30,29 @@ export function SEO({ title, description, lang }: SEOProps) {
   // Extract trailing dynamic parts (like /casa-sol from /pt/casas/casa-sol)
   const basePath = currentRoutes[routeKey as keyof typeof currentRoutes];
   const dynamicPart = location.pathname.substring(basePath.length);
+  const normalizedDynamicPart = dynamicPart ? (dynamicPart.endsWith('/') ? dynamicPart : `${dynamicPart}/`) : '';
+
+  let canonicalPath = location.pathname;
+  if (!canonicalPath.endsWith('/')) {
+    canonicalPath = `${canonicalPath}/`;
+  }
 
   return (
     <Helmet>
-        <html lang={lang} />
+        <html lang={lang === 'pt' ? 'pt-PT' : lang === 'es' ? 'es-ES' : 'en'} />
         <title>{title}</title>
         <meta name="description" content={description} />
         
         {/* Hreflang tags para SEO */}
         {languages.map((l) => {
           const alternatePath = routes[l as Language][routeKey as keyof typeof routes['pt']];
+          const hreflangValue = l === 'pt' ? 'pt-PT' : l === 'es' ? 'es-ES' : 'en';
           return (
             <link 
               key={l} 
               rel="alternate" 
-              hrefLang={l} 
-              href={`${baseUrl}${alternatePath}${dynamicPart}`} 
+              hrefLang={hreflangValue} 
+              href={`${baseUrl}${alternatePath}${normalizedDynamicPart}`} 
             />
           );
         })}
@@ -53,10 +60,10 @@ export function SEO({ title, description, lang }: SEOProps) {
         <link 
           rel="alternate" 
           hrefLang="x-default" 
-          href={`${baseUrl}${routes['pt'][routeKey as keyof typeof routes['pt']]}${dynamicPart}`} 
+          href={`${baseUrl}${routes['pt'][routeKey as keyof typeof routes['pt']]}${normalizedDynamicPart}`} 
         />
         
-        <link rel="canonical" href={`${baseUrl}${location.pathname}`} />
+        <link rel="canonical" href={`${baseUrl}${canonicalPath}`} />
     </Helmet>
   );
 }

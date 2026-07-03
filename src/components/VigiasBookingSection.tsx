@@ -77,7 +77,7 @@ const DISCREET_TRANSLATIONS = {
 export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }: BookingSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() => typeof window !== "undefined" ? window.innerWidth >= 1024 : false);
   const roomType = houseId ? ROOM_TYPES[houseId] : undefined;
   const houseNameObj = houseId ? HOUSE_NAMES[houseId] : undefined;
   const currentHouseName = houseNameObj ? (houseNameObj[lang] || houseNameObj.pt) : "";
@@ -86,7 +86,6 @@ export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }:
     const checkIsDesktop = () => {
       setIsDesktop(window.innerWidth >= 1024);
     };
-    checkIsDesktop();
     window.addEventListener("resize", checkIsDesktop);
     return () => window.removeEventListener("resize", checkIsDesktop);
   }, []);
@@ -105,6 +104,23 @@ export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }:
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+
+    // Find any other elements on the entire page with class "ibe" or siteminder/directbook iframes,
+    // and clean them up to prevent duplicate widget rendering during transitions or double renders.
+    const existingIbes = document.querySelectorAll(".ibe");
+    existingIbes.forEach((el) => {
+      if (!container.contains(el)) {
+        el.className = "ibe-expired";
+        el.innerHTML = "";
+      }
+    });
+
+    const existingIframeWidgets = document.querySelectorAll("iframe[src*='direct-book.com'], iframe[src*='siteminder.com']");
+    existingIframeWidgets.forEach((el) => {
+      if (!container.contains(el)) {
+        el.remove();
+      }
+    });
 
     // Clear any pre-existing elements inside the container
     container.innerHTML = "";
@@ -125,19 +141,44 @@ export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }:
 
     container.appendChild(ibeDiv);
 
-    // Create siteminder javascript element dynamically on mount
+    // Remove any existing siteminder script tag to avoid duplicate execution
+    const scriptId = "siteminder-ibe-script";
+    const existingScript = document.getElementById(scriptId);
+    if (existingScript) {
+      existingScript.remove();
+    }
+
+    // Create siteminder javascript element dynamically on mount (appended globally to document.body)
     const script = document.createElement("script");
-    script.id = "siteminder-ibe-script";
+    script.id = scriptId;
     script.src = "https://widget.siteminder.com/ibe.min.js";
     script.async = true;
-    container.appendChild(script);
+    document.body.appendChild(script);
+
+    // Monitor the container and instantly remove any duplicate iframes/widgets
+    // loaded by multiple Siteminder script executions (e.g. from React 18 StrictMode double-rendering or quick page transitions)
+    const observer = new MutationObserver(() => {
+      const iframes = container.querySelectorAll("iframe");
+      if (iframes.length > 1) {
+        for (let i = 1; i < iframes.length; i++) {
+          iframes[i].remove();
+        }
+      }
+    });
+
+    observer.observe(container, { childList: true, subtree: true });
 
     return () => {
+      observer.disconnect();
+      const scriptElem = document.getElementById(scriptId);
+      if (scriptElem) {
+        scriptElem.remove();
+      }
       if (container) {
         container.innerHTML = "";
       }
     };
-  }, [lang, isDesktop, roomType]);
+  }, [lang, isDesktop, isOpen, roomType]);
 
   const transText = discreet
     ? (DISCREET_TRANSLATIONS.text[lang] || DISCREET_TRANSLATIONS.text.pt)
@@ -479,9 +520,11 @@ export function VigiasBookingSection({ houseId, lang = "pt", discreet = false }:
             </button>
           </div>
 
-          <div className="vigias-booking-modal-body" ref={containerRef}>
-            {/* Siteminder IBE will load here */}
-          </div>
+          {isOpen && (
+            <div className="vigias-booking-modal-body" ref={containerRef}>
+              {/* Siteminder IBE will load here */}
+            </div>
+          )}
 
           <div className="vigias-booking-modal-help-bar">
             <a

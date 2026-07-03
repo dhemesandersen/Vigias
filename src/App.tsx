@@ -44,6 +44,14 @@ const router = createBrowserRouter(
       path: "/",
       element: <Navigate to="/pt/" replace />,
     },
+    {
+      path: "/casa-sol",
+      element: <Navigate to="/pt/casas/casa-sol/" replace />,
+    },
+    {
+      path: "/casa-sol/",
+      element: <Navigate to="/pt/casas/casa-sol/" replace />,
+    },
     ...languages.map((lang) => ({
       path: `/${lang}`,
       element: <Layout lang={lang} />,

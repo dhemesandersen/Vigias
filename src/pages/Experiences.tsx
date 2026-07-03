@@ -24,54 +24,57 @@ const experiencesData = [
     },
     description: {
       pt: [
-        "O essencial só para nós.",
-        "Através de caminhos rodeados por sobreiros centenários, num planalto de aves entregues à luxúria do silêncio, chega às Vigias.",
-        "Escondidas na paisagem oculta e montanhosa do Parque Natural da Serra de S. Mamede, as Vigias são o local ideal para uma estadia exclusiva, num ambiente luxuoso e relaxante, onde pode desfrutar do charme das inesgotáveis paisagens do Norte Alentejano."
+        "Percursos pelos trilhos da herdade: dois circuitos marcados, um de 45 minutos e outro de duas horas, que percorrem o sobreiral e chegam até as vigias de pedra do ponto mais alto.",
+        "Avistamento de aves a partir das vigias: a águia imperial ibérica e a águia de Bonelli são habituais na herdade.",
+        "Céu noturno: o parque não tem poluição luminosa. Nas noites de lua nova, o céu tem uma densidade de estrelas difícil de encontrar na Europa."
       ],
       es: [
-        "Lo esencial solo para nosotros.",
-        "A través de senderos rodeados de alcornoques centenarios, en una meseta de aves entregadas al deleite del silencio, se llega a Vigias.",
-        "Escondidas en el juego oculto y montañoso del Parque Natural de la Sierra de S. Mamede, Vigias son el lugar ideal para una estancia exclusiva, en un ambiente lujoso y relajante, donde disfrutar del encanto de los inagotables paisajes del Norte Alentejano."
+        "Rutas por los senderos de la finca: dos circuitos señalizados, uno de 45 minutos y otro de dos horas, que recorren el alcornocal y llegan hasta las vigías de piedra en el punto más alto.",
+        "Avistamiento de aves desde las vigías: el águila imperial ibérica y el águila de Bonelli son habituales en la finca.",
+        "Cielo nocturno: el parque no tiene contaminación lumínica. En las noches de luna nueva, el cielo tiene una densidad de estrellas difícil de encontrar en Europa."
       ],
       en: [
-        "The essential just for us.",
-        "Through paths surrounded by centuries-old cork oaks, on a plateau of birds surrendered to the luxury of silence, you reach Vigias.",
-        "Hidden in the hidden and mountainous landscape of the Serra de S. Mamede Natural Park, Vigias are the ideal place for an exclusive stay, in a luxurious and relaxing environment, where you can enjoy the charm of the endless landscapes of Northern Alentejo."
+        "Trails through the estate: two marked circuits, one of 45 minutes and another of two hours, winding through the cork oak forest and reaching the stone observation posts at the highest point.",
+        "Birdwatching from the observation posts: the Spanish imperial eagle and Bonelli's eagle are common on the estate.",
+        "Night sky: the park is free from light pollution. On new moon nights, the sky displays a density of stars rarely found in Europe."
       ]
     }
   },
   {
-    image: "https://www.vigias.pt/fotos/CAMINHOS_VIGIAS/Vigias-LCQ_199.jpg",
+    image: "https://www.vigias.pt/fotos/ENTORNO/DSC06966%20copia.jpg",
     title: {
-      pt: "Passeios de bicicleta ao redor de Marvão",
-      es: "Rutas en bicicleta alrededor de Marvão",
-      en: "Biking trips around Marvão"
+      pt: "Na zona (a menos de 30 minutos)",
+      es: "En la zona (a menos de 30 minutos)",
+      en: "In the area (less than 30 minutes away)"
     },
     host: {
-      pt: "Mobilidade elétrica",
-      es: "Movilidad eléctrica",
-      en: "Electric mobility"
+      pt: "Património e história",
+      es: "Patrimonio e historia",
+      en: "Heritage and history"
     },
     tag: {
-      pt: "Aventura",
-      es: "Aventura",
-      en: "Adventure"
+      pt: "Explorar",
+      es: "Explorar",
+      en: "Explore"
     },
     description: {
       pt: [
-        "Mergulhe no Parque Natural da Serra de S. Mamede e descubra vilas, castelos, caminhos rurais e paisagens abertas de uma forma mais leve, sustentável e silenciosa.",
-        "A mobilidade elétrica permite explorar a região com conforto, baixa pegada ecológica e maior liberdade, respeitando o ritmo da natureza e a autenticidade do território.",
-        "Uma experiência pensada para quem quer descobrir Marvão e o Norte Alentejano sem pressa, com tempo para parar, respirar e contemplar."
+        "Marvão medieval (20 min): aldeia amuralhada a 900 metros de altitude. As muralhas do século XIII estão intactas.",
+        "Castelo de Vide (25 min): centro histórico medieval com a judiaria melhor conservada de Portugal.",
+        "Alegrete (15 min): ruínas do castelo e vistas panorâmicas.",
+        "Ruínas romanas de Ammaia (12 min): escavações em curso. Entrada livre."
       ],
       es: [
-        "Sumérjase en el Parque Natural de la Sierra de S. Mamede y descubra pueblos, castillos, caminos rurales y paisajes abiertos de una forma más ligera, sostenible y silenciosa.",
-        "La movilidad eléctrica permite explorar la región con comodidad, una baja huella ecológica y mayor libertad, respetando el ritmo de la naturaleza y la autenticidad del territorio.",
-        "Una experiencia diseñada para quienes desean descubrir Marvão y el norte de Alentejo sin prisas, con tiempo para detenerse, respirar y contemplar."
+        "Marvão medieval (20 min): pueblo amurallado a 900 metros de altitud. Las murallas del siglo XIII están intactas.",
+        "Castelo de Vide (25 min): centro histórico medieval con la judería mejor conservada de Portugal.",
+        "Alegrete (15 min): ruinas del castillo y vistas panorámicas.",
+        "Ruinas romanas de Ammaia (12 min): excavaciones en curso. Entrada libre."
       ],
       en: [
-        "Immerse yourself of the Serra de S. Mamede Natural Park and discover villages, castles, rural roads, and open landscapes in a lighter, more sustainable, and silent way.",
-        "Electric mobility allows you to explore the region in comfort, with a low carbon footprint and greater freedom, respecting the rhythm of nature and the authenticity of the territory.",
-        "An experience designed for those who want to discover Marvão and Northern Alentejo without haste, with time to stop, breathe, and contemplate."
+        "Medieval Marvão (20 min): walled village at 900 meters altitude. The 13th-century walls are intact.",
+        "Castelo de Vide (25 min): medieval historic center with the best-preserved Jewish quarter in Portugal.",
+        "Alegrete (15 min): castle ruins and panoramic views.",
+        "Roman ruins of Ammaia (12 min): ongoing excavations. Free entry."
       ]
     }
   },
@@ -251,19 +254,19 @@ export function Experiences({ lang }: { lang: Language }) {
       title: "Experiências no Alto Alentejo · Caminhadas, aves e gastronomia | Vigias",
       description: "O que fazer a partir das Vigias: percursos pedestres, avistamento de aves, visitas a Marvão e Castelo de Vide, gastronomia local.",
       h1: "O que fazer a partir das Vigias",
-      h2: "Nas Vigias, na zona e a 30 a 60 minutos"
+      h2: "As Vigias não organizam experiências. Facilitam-nas. A herdade, o parque e a zona têm o suficiente para vários dias. O que se segue é o que existe, não o que se vende."
     },
     es: {
       title: "Experiencias en el Alto Alentejo · Senderismo, aves y gastronomía | Vigias",
       description: "Qué hacer desde Vigias: senderismo, observación de aves, visitas a Marvão y Castelo de Vide, gastronomía local.",
       h1: "Qué hacer desde Vigias",
-      h2: "En Vigias, en la zona y a 30 a 60 minutos"
+      h2: "Vigias no organiza experiencias. Las facilita. La finca, el parque y la zona tienen lo suficiente para varios días. Lo que sigue es lo que existe, no lo que se vende."
     },
     en: {
       title: "Experiences in Northern Alentejo · Hiking, birds and gastronomy | Vigias",
       description: "What to do from Vigias: hiking trails, bird watching, visits to Marvão and Castelo de Vide, local gastronomy.",
       h1: "What to do from Vigias",
-      h2: "At Vigias, in the area and 30 to 60 minutes away"
+      h2: "Vigias does not organize experiences. It facilitates them. The estate, the park, and the area have enough for several days. What follows is what exists, not what is sold."
     }
   }[lang];
 
@@ -274,7 +277,7 @@ export function Experiences({ lang }: { lang: Language }) {
       <section className="pt-32 pb-0 bg-white min-h-screen flex flex-col">
         <div className="max-w-7xl mx-auto w-full px-6 md:px-12 mb-16 shrink-0">
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-brand-ink mb-4">{seo.h1}</h1>
-          <p className="text-brand-ink/60 text-lg uppercase letter-spacing-wide font-medium text-[11px]">
+          <p className="font-sans font-light text-brand-ink/75 leading-relaxed text-lg max-w-3xl mt-4">
             {seo.h2}
           </p>
         </div>

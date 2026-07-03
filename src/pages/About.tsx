@@ -1,4 +1,5 @@
-import { Language } from "../lib/i18n";
+import { Language, getRoutes } from "../lib/i18n";
+import { Link } from "react-router-dom";
 import { SEO } from "../components/SEO";
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Leaf, Shield, Flame, Droplet, Users } from "lucide-react";
@@ -6,6 +7,7 @@ import { VigiasBookingSection } from "../components/VigiasBookingSection";
 import { YoutubeBackground } from "../components/YoutubeBackground";
 
 export function About({ lang }: { lang: Language }) {
+  const r = getRoutes(lang);
   const paisagensImages = [
     "https://www.vigias.pt/fotos/CAMINHOS_VIGIAS/Vigias-LCQ_179.jpg",
     "https://www.vigias.pt/fotos/CAMINHOS_VIGIAS/Vigias-LCQ_199.jpg",
@@ -43,29 +45,30 @@ export function About({ lang }: { lang: Language }) {
 
   const content = {
     pt: {
-      seoTitle: "Quem somos · A Nossa História | Vigias Alentejo",
-      seoDesc: "A história das Vigias, uma propriedade no Parque Natural Serra de S. Mamede. Luxo silencioso e absoluto respeito pelo ecossistema.",
+      seoTitle: "Quem somos · História e sustentabilidade | Vigias Alentejo",
+      seoDesc: "A história das Vigias, uma herdade no Parque Natural Serra de S. Mamede. Cinco casas privadas construídas com materiais locais e respeito pelo ecossistema.",
       h1: "Vigias: a história de um lugar que decidiu ficar em silêncio",
+      intro: "As Vigias não estão perto do parque natural. Estão dentro dele. Essa diferença muda tudo.",
       sections: {
         historia: {
           title: "A história",
-          text: "A propriedade das Vigias leva o nome dos postos de observação de pedra que cobrem o monte. Desde a Idade Média, as vigias eram os pontos de onde os habitantes da zona observavam o território. As cinco casas recolhem esse princípio: são lugares de onde olhar a paisagem, não refúgios onde esconder-se dela."
+          text: "A herdade das Vigias leva o nome dos postos de observação de pedra que juncam o monte. Desde a Idade Média, as vigias eram os pontos de onde os habitantes da zona observavam o território. As cinco casas recolhem esse princípio: são lugares de onde olhar a paisagem, não refúgios onde esconder-se dela."
         },
         porQue: {
           title: "Por que se chama Vigias",
-          text: "No Parque Natural Serra de S. Mamede, as vigias de pedra são estruturas históricas que marcam os pontos mais altos do terreno. A propriedade tem várias: São pontos indicados nos percursos, lugares onde a paisagem faz mais sentido."
+          text: "No Parque Natural Serra de S. Mamede, as vigias de pedra são estruturas históricas que marcam os pontos mais altos do terreno. A herdade tem várias. São o ponto de partida dos percursos e o lugar de onde a paisagem faz mais sentido."
         },
         filosofia: {
           title: "Filosofia",
-          text: "O que não temos faz parte da proposta. As Vigias não têm receção, não têm horário. Têm cinco casas privadas, um parque natural ao redor e o tempo que cada hóspede quiser levar. O luxo aqui é a ausência de obrigações."
+          text: "O que não temos faz parte da proposta. As Vigias não têm spa, não têm restaurante, não têm receção com horário. Têm cinco casas privadas, um parque natural ao redor e o tempo que cada hóspede quiser levar. O luxo aqui é a ausência de obrigações."
         },
         sustentabilidade: {
           title: "Sustentabilidade",
           items: [
-            { label: "Materiais", desc: "As casas foram construídas e são mantidas com materiais locais. A pedra do próprio monte, a madeira de castanho, o barro e a cal do Alentejo. Certificação LiderA." },
-            { label: "Água", desc: "Sistema de gestão responsável da água com Certificação Aqua+." },
-            { label: "Fauna", desc: "Não se realizam atividades que perturbem a fauna do parque." },
-            { label: "Produtores locais", desc: "Os materiais de manutenção e os produtos consumíveis são de produção própria ou têm origem em produtores do norte do Alentejo." }
+            { label: "Materiais", desc: "as casas foram construídas e são mantidas com materiais locais. A pedra do próprio monte, a madeira de sobreiro, a cal do Alentejo." },
+            { label: "Água", desc: "sistema de gestão responsável da água da chuva." },
+            { label: "Fauna", desc: "não se realizam atividades que perturbem a fauna do parque." },
+            { label: "Produtores locais", desc: "os materiais de manutenção e os produtos de boas-vindas vêm de produtores do norte do Alentejo." }
           ]
         }
       },
@@ -75,6 +78,7 @@ export function About({ lang }: { lang: Language }) {
       seoTitle: "Quiénes somos · Nuestra Historia | Vigias Alentejo",
       seoDesc: "La historia de Vigias, una propiedad en el Parque Natural Sierra de S. Mamede. Lujo silencioso y absoluto respeto por el ecosistema.",
       h1: "Vigias: la historia de un lugar que decidió quedarse en silencio",
+      intro: "Vigias no está cerca del parque natural. Está dentro de él. Esa diferencia lo cambia todo.",
       sections: {
         historia: {
           title: "La historia",
@@ -82,7 +86,7 @@ export function About({ lang }: { lang: Language }) {
         },
         porQue: {
           title: "Por qué se llama Vigias",
-          text: "En el Parque Natural Sierra de S. Mamede, las vigias de piedra son estructuras históricas que marcan los puntos más altos del terreno. La propiedad cuenta con varias: son puntos indicados en las rutas, lugares donde el paisaje cobra mayor sentido."
+          text: "En el Parque Natural Sierra de S. Mamede, las vigias de piedra son estructuras históricas que marcam os pontos mais altos do terreno. La propiedad cuenta con varias: son puntos indicados en las rutas, lugares donde el paisaje cobra mayor sentido."
         },
         filosofia: {
           title: "Filosofía",
@@ -104,6 +108,7 @@ export function About({ lang }: { lang: Language }) {
       seoTitle: "Who we are · Our Story | Vigias Alentejo",
       seoDesc: "The history of Vigias, a property in the Serra de S. Mamede Natural Park. Silent luxury and absolute respect for the ecosystem.",
       h1: "Vigias: the story of a place that decided to stay silent",
+      intro: "Vigias is not close to the natural park. It is inside it. That difference changes everything.",
       sections: {
         historia: {
           title: "The story",
@@ -263,17 +268,26 @@ export function About({ lang }: { lang: Language }) {
                })}
             </div>
 
-            {/* Print SEO Keywords Display */}
-            <div className="mt-24 pt-8 border-t border-brand-ink/10 text-center">
-               <p className="font-serif italic text-xs md:text-sm text-brand-ink/40 tracking-wide max-w-4xl mx-auto">
-                  {content.keywords}
-               </p>
-            </div>
+
          </div>
       </section>
 
-      {/* Booking Section */}
-      <VigiasBookingSection lang={lang} discreet={true} />
+      {/* Static CTA Section */}
+      <section className="py-24 px-6 bg-brand-bg text-center border-t border-brand-ink/5">
+        <div className="max-w-2xl mx-auto space-y-6">
+          <h3 className="font-serif text-3xl md:text-4xl text-brand-ink font-light tracking-wide leading-tight">
+            {lang === 'pt' ? 'Conheça as nossas casas' : lang === 'es' ? 'Conozca nuestras casas' : 'Discover our houses'}
+          </h3>
+          <div className="pt-4">
+            <Link 
+              to={r.houses} 
+              className="inline-block bg-brand-ink text-brand-bg py-4 px-10 text-xs uppercase tracking-widest font-medium hover:bg-brand-ink/90 hover:shadow-lg transition-all duration-300 rounded-xs"
+            >
+              {lang === 'pt' ? 'Explorar' : lang === 'es' ? 'Explorar' : 'Explore'}
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Full Width Image Block */}
       <section className="w-full h-[60vh] md:h-[80vh] relative overflow-hidden group/slider">

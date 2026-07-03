@@ -60,7 +60,10 @@ const labelTranslations: Record<string, Record<Language, string>> = {
   "Piscina": { pt: "Piscina", en: "Pool", es: "Piscina" },
   "Conforto": { pt: "Conforto", en: "Comfort", es: "Confort" },
   "Cozinha": { pt: "Cozinha", en: "Kitchen", es: "Cocina" },
-  "Internet": { pt: "Internet", en: "Internet", es: "Internet" }
+  "Internet": { pt: "Internet", en: "Internet", es: "Internet" },
+  "Janelas": { pt: "Janelas", en: "Windows", es: "Ventanas" },
+  "Terraço": { pt: "Terraço", en: "Terrace", es: "Terraza" },
+  "Estada mínima": { pt: "Estada mínima", en: "Minimum stay", es: "Estancia mínima" }
 };
 
 const valueTranslations: Record<string, Record<Language, string>> = {
@@ -101,6 +104,16 @@ const valueTranslations: Record<string, Record<Language, string>> = {
     en: "Wi-Fi (Starlink)", 
     es: "Wi-Fi (Starlink)" 
   },
+  "Terraço com vistas para o parque": {
+    pt: "Terraço com vistas para o parque",
+    en: "Terrace with park views",
+    es: "Terraza con vistas al parque"
+  },
+  "2 noites": {
+    pt: "2 noites",
+    en: "2 nights",
+    es: "2 noches"
+  },
 
   // "casa-gaio"
   "2 pessoas": { pt: "2 pessoas", en: "2 people", es: "2 personas" },
@@ -138,6 +151,11 @@ const valueTranslations: Record<string, Record<Language, string>> = {
     en: "2 Suites + Mezzanine", 
     es: "2 Suites + Altillo" 
   },
+  "2 Suites (sendo uma com banheira) + Mezanine": { 
+    pt: "2 Suites (sendo uma com banheira) + Mezanine", 
+    en: "2 Suites (one with bathtub) + Mezzanine", 
+    es: "2 Suites (una con bañera) + Altillo" 
+  },
   "3 camas de casal": { 
     pt: "3 camas de casal", 
     en: "3 double beds", 
@@ -165,6 +183,26 @@ const valueTranslations: Record<string, Record<Language, string>> = {
   },
 
   // "casa-feto"
+  "2 suites": {
+    pt: "2 suites",
+    en: "2 suites",
+    es: "2 suites"
+  },
+  "Janelas com vistas para o horizonte": {
+    pt: "Janelas com vistas para o horizonte",
+    en: "Windows with horizon views",
+    es: "Ventanales con vistas al horizonte"
+  },
+  "Cozinha equipada": {
+    pt: "Cozinha equipada",
+    en: "Equipped kitchen",
+    es: "Cocina equipada"
+  },
+  "WiFi": {
+    pt: "WiFi",
+    en: "WiFi",
+    es: "WiFi"
+  },
   "2 Suites independentes": { 
     pt: "2 Suites independentes", 
     en: "2 independent suites", 
@@ -237,6 +275,16 @@ const valueTranslations: Record<string, Record<Language, string>> = {
     pt: "Ar condicionado, lareira suspensa e piso radiante", 
     en: "Air conditioning, suspended fireplace & underfloor heating", 
     es: "Aire acondicionado, chimenea suspendida y calefacción radiante" 
+  },
+  "2 quartos + mezanino": {
+    pt: "2 quartos + mezanino",
+    en: "2 bedrooms + mezzanine",
+    es: "2 dormitorios + altillo"
+  },
+  "Grande abertura para o horizonte": {
+    pt: "Grande abertura para o horizonte",
+    en: "Large opening to the horizon",
+    es: "Gran apertura al horizonte"
   }
 };
 
@@ -318,12 +366,18 @@ export function SingleHouse({ lang }: { lang: Language }) {
                {house.h2}
             </p>
             
-            <div className="text-brand-ink/80 font-sans leading-relaxed text-sm space-y-6 mb-8">
-               <p>
-                 {lang === 'pt' && `A ${house.h1} é uma das propriedades exclusivas das Vigias, pensada para oferecer o máximo conforto em harmonia com o Parque Natural Serra de S. Mamede. O design cuidadoso e os materiais locais integram-se na paisagem protegida.`}
-                 {lang === 'en' && `A ${house.h1} is one of Vigias' exclusive properties, designed to offer supreme comfort in harmony with the Serra de S. Mamede Natural Park. The careful design and local materials integrate seamlessly into the protected landscape.`}
-                 {lang === 'es' && `La ${house.h1} es una de las propiedades exclusivas de Vigias, pensada para ofrecer el máximo confort en armonía con el Parque Natural de la Sierra de S. Mamede. El cuidado diseño y los materiales locales se integran en el paisaje protegido.`}
-               </p>
+                        <div className="text-brand-ink/80 font-sans leading-relaxed text-sm space-y-6 mb-8">
+               {house.paragraphs && house.paragraphs.length > 0 ? (
+                 house.paragraphs.map((p, idx) => (
+                   <p key={idx}>{p}</p>
+                 ))
+               ) : (
+                 <p>
+                   {lang === 'pt' && `A ${house.h1} é uma das propriedades exclusivas das Vigias, pensada para oferecer o máximo conforto em harmonia com o Parque Natural Serra de S. Mamede. O design cuidadoso e os materiais locais integram-se na paisagem protegida.`}
+                   {lang === 'en' && `A ${house.h1} is one of Vigias' exclusive properties, designed to offer supreme comfort in harmony with the Serra de S. Mamede Natural Park. The careful design and local materials integrate seamlessly into the protected landscape.`}
+                   {lang === 'es' && `La ${house.h1} es una de las propiedades exclusivas de Vigias, pensada para ofrecer el máximo confort en armonía con el Parque Natural de la Sierra de S. Mamede. El cuidado diseño y los materiais locais se integran en el paisaje protegido.`}
+                 </p>
+               )}
             </div>
 
             {/* Elegant Video Player Widget */}
@@ -484,7 +538,7 @@ export function SingleHouse({ lang }: { lang: Language }) {
             </button>
             
             <iframe 
-              src={`https://www.youtube.com/embed/${videoMap[id || ''][lang]}?autoplay=1&rel=0&modestbranding=1`}
+              src={`https://www.youtube-nocookie.com/embed/${videoMap[id || ''][lang]}?autoplay=1&rel=0&modestbranding=1`}
               className="w-full h-full border-0 absolute inset-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

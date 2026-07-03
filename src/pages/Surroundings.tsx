@@ -35,27 +35,27 @@ export function Surroundings({ lang }: { lang: Language }) {
 
   const content = {
     pt: {
-      seoTitle: "Envolvente natural · Parque Natural Serra de S. Mamede | Vigias Alentejo",
-      seoDesc: "O Parque Natural Serra de S. Mamede: fauna, flora, percursos pedestres e património. O que ver perto das Vigias e como chegar de Madrid ou Lisboa.",
-      h1: "A envolvente: Serra de S. Mamede e o norte do Alentejo",
+      seoTitle: "Entorno natural · Parque Natural Serra de S. Mamede | Vigias Alentejo",
+      seoDesc: "O Parque Natural Serra de S. Mamede: fauna, flora, percursos pedestres e património medieval. O que ver perto das Vigias e como chegar de Madrid ou Lisboa.",
+      h1: "O entorno: Serra de S. Mamede e o norte do Alentejo",
       intro: "As Vigias não estão perto do parque natural. Estão dentro dele. Essa diferença muda tudo.",
       sections: {
         parque: {
           title: "O parque natural",
-          text: "O Parque Natural da Serra de S. Mamede é um maciço montanhoso de 56.061 hectares, declarado Zona de Especial Proteção para as Aves. A vegetação dominante são sobreiros, carvalhos, azinheiras, castanheiros e manchas de esteva e carqueja. Na sua fauna destacam-se a águia imperial ibérica, a águia de Bonelli, o Bufo Real, o texugo, a raposa, o javali e o lince ibérico."
+          text: "O Parque Natural da Serra de S. Mamede é um maciço montanhoso de 56.061 hectares, declarado Zona de Especial Proteção para as Aves. A vegetação dominante são sobreiros, azinheiras, castanheiros e manchas de esteva e carqueja. Na sua fauna destacam-se a águia imperial ibérica, a águia de Bonelli, o alimoche, o texugo, a raposa, o javali e o lince ibérico."
         },
         patrimonio: {
-          title: "Património medieval a-15 minutos",
-          text: "Marvão é uma aldeia medieval a 900 metros de altitude, a 15 minutos das Vigias. Das suas muralhas vê-se a serra espanhola. Castelo de Vide fica a 9 minutos: um dos melhores centros históricos medievais de Portugal. As ruínas romanas de Ammaia ficam a 6 minutos."
+          title: "Património medieval a 20 minutos",
+          text: "Marvão é uma aldeia medieval a 900 metros de altitude, a 20 minutos das Vigias. Das suas muralhas vê-se a serra espanhola. Castelo de Vide fica a 25 minutos: um dos melhores centros históricos medievais de Portugal. As ruínas romanas de Ammaia ficam a 12 minutos."
         },
         comoChegar: {
           title: "Como chegar",
           routes: [
             "De Madrid: 4 horas de carro pela A-5 até Badajoz e depois pela IP2 em direção a Portalegre.",
-            "De Lisboa: 2 horas pela A6 ou A1 e A23.",
-            "De Sevilha: 3 horas e meia pela A-66 e depois a IP2.",
-            "Do Porto: 3 horas pela A1 e a A23.",
-            "Do Algarve: 3 horas pela A2 e a IP2."
+            "De Lisboa: 2 horas e meia pela A6.",
+            "De Sevilha: 4 horas e meia pela A-66 e depois a IP2.",
+            "Do Porto: 4 horas pela A1 e a A23.",
+            "Não há transporte público direto até à herdade. Recomenda-se o carro."
           ]
         }
       },
@@ -401,17 +401,26 @@ export function Surroundings({ lang }: { lang: Language }) {
                })}
             </div>
 
-            {/* Print SEO Keywords Display */}
-            <div className="mt-24 pt-8 border-t border-brand-ink/10 text-center">
-               <p className="font-serif italic text-xs md:text-sm text-brand-ink/40 tracking-wide max-w-4xl mx-auto">
-                  {content.keywords}
-               </p>
-            </div>
+
          </div>
       </section>
 
-      {/* Booking Section */}
-      <VigiasBookingSection lang={lang} discreet={true} />
+      {/* Static CTA Section */}
+      <section className="py-24 px-6 bg-brand-bg text-center border-t border-brand-ink/5">
+        <div className="max-w-2xl mx-auto space-y-6">
+          <h3 className="font-serif text-3xl md:text-4xl text-brand-ink font-light tracking-wide leading-tight">
+            {lang === 'pt' ? 'Conheça as nossas casas' : lang === 'es' ? 'Conozca nuestras casas' : 'Discover our houses'}
+          </h3>
+          <div className="pt-4">
+            <Link 
+              to={r.houses} 
+              className="inline-block bg-brand-ink text-brand-bg py-4 px-10 text-xs uppercase tracking-widest font-medium hover:bg-brand-ink/90 hover:shadow-lg transition-all duration-300 rounded-xs"
+            >
+              {lang === 'pt' ? 'Explorar' : lang === 'es' ? 'Explorar' : 'Explore'}
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Full Width Image Block */}
       <section className="w-full h-[60vh] md:h-[80vh] relative overflow-hidden">
