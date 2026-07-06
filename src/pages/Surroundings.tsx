@@ -42,20 +42,21 @@ export function Surroundings({ lang }: { lang: Language }) {
       sections: {
         parque: {
           title: "O parque natural",
-          text: "O Parque Natural da Serra de S. Mamede é um maciço montanhoso de 56.061 hectares, declarado Zona de Especial Proteção para as Aves. A vegetação dominante são sobreiros, azinheiras, castanheiros e manchas de esteva e carqueja. Na sua fauna destacam-se a águia imperial ibérica, a águia de Bonelli, o alimoche, o texugo, a raposa, o javali e o lince ibérico."
+          text: "O Parque Natural da Serra de S. Mamede é um maciço montanhoso de 56.061 hectares, declarado Zona de Especial Proteção para as Aves. A vegetação dominante são sobreiros, carvalhos, azinheiras, castanheiros e manchas de esteva e carqueja. Na sua fauna destacam-se a águia imperial ibérica, a águia de Bonelli, o bufo-real, o texugo, a raposa, o javali e o lince ibérico."
         },
         patrimonio: {
-          title: "Património medieval a 20 minutos",
-          text: "Marvão é uma aldeia medieval a 900 metros de altitude, a 20 minutos das Vigias. Das suas muralhas vê-se a serra espanhola. Castelo de Vide fica a 25 minutos: um dos melhores centros históricos medievais de Portugal. As ruínas romanas de Ammaia ficam a 12 minutos."
+          title: "Património medieval a 15 minutos",
+          text: "Marvão é uma aldeia medieval a 900 metros de altitude, a 20 minutos das Vigias. Das suas muralhas vê-se a serra espanhola. Castelo de Vide a 10 minutos: um dos melhores centros históricos medievais de Portugal. As ruínas romanas de Ammaia ficam a 12 minutos."
         },
         comoChegar: {
           title: "Como chegar",
           routes: [
             "De Madrid: 4 horas de carro pela A-5 até Badajoz e depois pela IP2 em direção a Portalegre.",
-            "De Lisboa: 2 horas e meia pela A6.",
-            "De Sevilha: 4 horas e meia pela A-66 e depois a IP2.",
-            "Do Porto: 4 horas pela A1 e a A23.",
-            "Não há transporte público direto até à herdade. Recomenda-se o carro."
+            "De Lisboa: 2h pela A6, ou A1 e A23.",
+            "De Sevilha: 3h30 pela A-66 e depois a IP2.",
+            "Do Porto: 3h.",
+            "Do Algarve: 3h pela A2 e IP2.",
+            "Não há transporte público direto até à propriedade. Recomenda-se o carro."
           ]
         }
       },
@@ -107,10 +108,10 @@ export function Surroundings({ lang }: { lang: Language }) {
           title: "Como chegar", // Match print 2
           routes: [
             "De Madrid: 4 horas de carro pela A-5 até Badajoz e depois pela IP2 em direção a Portalegre.",
-            "De Lisboa: 2 horas pela A6 ou A1 e A23.",
-            "De Sevilha: 3 horas e meia pela A-66 e depois a IP2.",
-            "Do Porto: 3 horas pela A1 e a A23.",
-            "Do Algarve: 3 horas pela A2 e a IP2."
+            "De Lisboa: 2h pela A6, ou A1 e A23.",
+            "De Sevilha: 3h30 pela A-66 e depois a IP2.",
+            "Do Porto: 3h.",
+            "Do Algarve: 3h pela A2 e IP2."
           ]
         }
       },
@@ -162,10 +163,10 @@ export function Surroundings({ lang }: { lang: Language }) {
           title: "How to get there",
           routes: [
             "From Madrid: 4 hours by car on the A-5 to Badajoz and then on the IP2 towards Portalegre.",
-            "From Lisbon: 2 hours on the A6 or A1 and A23.",
-            "From Seville: 3 and a half hours on the A-66 and then the IP2.",
-            "From Porto: 3 hours on the A1 and A23.",
-            "From Algarve: 3 hours on the A2 and the IP2."
+            "From Lisbon: 2 hours on the A6, or A1 and A23.",
+            "From Seville: 3h30 on the A-66 and then the IP2.",
+            "From Porto: 3h.",
+            "From Algarve: 3h on the A2 and IP2."
           ]
         }
       },
@@ -206,7 +207,7 @@ export function Surroundings({ lang }: { lang: Language }) {
       <SEO title={content.seoTitle} description={content.seoDesc} lang={lang} />
       
       {/* Hero Section */}
-      <section className="pt-40 pb-20 px-6 bg-[#E8E6E1] border-b border-brand-ink/5">
+      <section className="pt-32 pb-16 px-6 bg-[#E8E6E1] border-b border-brand-ink/5">
         <div className="max-w-5xl mx-auto text-center flex flex-col items-center">
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#2e2624] tracking-tight leading-[1.15] mb-6 font-normal">
              {content.h1}
@@ -218,9 +219,9 @@ export function Surroundings({ lang }: { lang: Language }) {
       </section>
 
       {/* Block 1 - O Parque Natural & Património Medieval */}
-      <section className="py-20 md:py-32 px-6 md:px-12 bg-white">
+      <section className="pt-16 md:pt-20 pb-8 md:pb-12 px-6 md:px-12 bg-white">
          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start mb-24">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start mb-16">
                
                {/* Left Column - O Parque Natural */}
                <div className="w-full flex flex-col">
@@ -313,63 +314,10 @@ export function Surroundings({ lang }: { lang: Language }) {
          </div>
       </section>
 
-      {/* Custom Commitment Block - Modern Layout */}
-      <section className="py-24 md:py-32 px-6 md:px-12 bg-[#F5F4F0] border-t border-b border-brand-ink/5 relative overflow-hidden">
-         <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-               {/* Left Column (Sticky) */}
-               <div className="lg:col-span-5 flex flex-col justify-between h-full lg:sticky lg:top-28">
-                  <div>
-                     <span className="text-xs uppercase tracking-[0.25em] font-medium text-brand-olive mb-4 block">
-                        {content.commitment.badge}
-                     </span>
-                     <h2 className="font-serif text-3xl md:text-4xl text-[#2e2624] font-normal leading-[1.25] mb-6">
-                        {content.commitment.title}
-                     </h2>
-                     <p className="font-sans font-light text-brand-ink/75 leading-relaxed text-base md:text-lg mb-8 italic">
-                        "{content.commitment.statement}"
-                     </p>
-                  </div>
-                  
-                  <div className="pt-6 border-t border-brand-ink/10">
-                     <Link 
-                       to={`${r.about}#sustainability`} 
-                       className="group/btn inline-flex items-center gap-2 font-serif text-[15px] text-brand-ink hover:text-brand-olive transition-colors cursor-pointer"
-                     >
-                        <span className="border-b border-brand-ink/30 pb-0.5 group-hover/btn:border-brand-olive transition-colors">
-                           {content.commitment.linkText}
-                        </span>
-                        <ChevronRight className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" />
-                     </Link>
-                  </div>
-               </div>
-
-               {/* Right Column (Decisions Grid) */}
-               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {content.commitment.decisions.map((item: { num: string; title: string; desc: string }, idx: number) => (
-                     <div key={idx} className="bg-white border border-brand-ink/5 p-8 flex flex-col justify-between hover:border-brand-olive/20 hover:shadow-xs transition-all duration-300 group rounded-xs">
-                        <div>
-                           <span className="font-mono text-xs text-brand-olive tracking-widest font-semibold block mb-4">
-                              {item.num} /
-                           </span>
-                           <h3 className="font-serif text-xl text-brand-ink font-normal mb-3 group-hover:text-brand-olive transition-colors">
-                              {item.title}
-                           </h3>
-                           <p className="font-sans font-light text-brand-ink/70 leading-relaxed text-sm">
-                              {item.desc}
-                           </p>
-                        </div>
-                     </div>
-                  ))}
-               </div>
-            </div>
-         </div>
-      </section>
-
       {/* Block 3 - Como Chegar */}
-      <section className="py-20 md:py-32 px-6 md:px-12 bg-white border-b border-brand-ink/5">
+      <section className="pt-8 pb-16 md:pb-20 px-6 md:px-12 bg-white border-b border-brand-ink/5">
          <div className="max-w-4xl mx-auto">
-            <div className="flex flex-col items-center text-center mb-16">
+            <div className="flex flex-col items-center text-center mb-10">
                <Navigation className="w-8 h-8 text-brand-olive stroke-[1.25] mb-4" />
                <h2 className="font-serif text-4xl md:text-5xl text-[#2e2624] font-normal">
                   {content.sections.comoChegar.title}
@@ -406,12 +354,12 @@ export function Surroundings({ lang }: { lang: Language }) {
       </section>
 
       {/* Static CTA Section */}
-      <section className="py-24 px-6 bg-brand-bg text-center border-t border-brand-ink/5">
-        <div className="max-w-2xl mx-auto space-y-6">
+      <section className="py-12 md:py-16 px-6 bg-brand-bg text-center border-t border-brand-ink/5">
+        <div className="max-w-2xl mx-auto space-y-4">
           <h3 className="font-serif text-3xl md:text-4xl text-brand-ink font-light tracking-wide leading-tight">
             {lang === 'pt' ? 'Conheça as nossas casas' : lang === 'es' ? 'Conozca nuestras casas' : 'Discover our houses'}
           </h3>
-          <div className="pt-4">
+          <div className="pt-2">
             <Link 
               to={r.houses} 
               className="inline-block bg-brand-ink text-brand-bg py-4 px-10 text-xs uppercase tracking-widest font-medium hover:bg-brand-ink/90 hover:shadow-lg transition-all duration-300 rounded-xs"

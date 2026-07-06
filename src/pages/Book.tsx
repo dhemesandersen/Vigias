@@ -27,7 +27,6 @@ export function Book({ lang }: { lang: Language }) {
       h1: "Reserva direta. O melhor preço, sem intermediários.",
       intro: "Ao reservar aqui obtém o melhor preço disponível e contacta diretamente com quem trata das casas.",
       supportText: "Se tiver alguma pergunta antes de reservar, escreva-nos pelo WhatsApp ou por email. Respondemos em menos de 24 horas.",
-      bookingText: "Também pode reservar pelo Booking.com",
       ctaVerify: "Verificar disponibilidade",
       ctaWhatsapp: "Escreva-nos pelo WhatsApp",
       loading: "A carregar o motor de reservas..."
@@ -36,7 +35,6 @@ export function Book({ lang }: { lang: Language }) {
       h1: "Reserva directa. El mejor precio, sin intermediarios.",
       intro: "Al reservar aquí obtiene el mejor precio disponible y contacta directamente con quien gestiona las casas.",
       supportText: "Si tiene alguna pregunta antes de reservar, escríbanos por WhatsApp o correo electrónico. Respondemos en menos de 24 horas.",
-      bookingText: "También puede reservar a través de Booking.com",
       ctaVerify: "Verificar disponibilidad",
       ctaWhatsapp: "Escríbanos por WhatsApp",
       loading: "Cargando el motor de reservas..."
@@ -45,7 +43,6 @@ export function Book({ lang }: { lang: Language }) {
       h1: "Direct booking. The best price, without intermediaries.",
       intro: "By booking here you get the best price available and contact directly with those who manage the houses.",
       supportText: "If you have any questions before booking, write to us on WhatsApp or by email. We reply in less than 24 hours.",
-      bookingText: "You can also book through Booking.com",
       ctaVerify: "Check availability",
       ctaWhatsapp: "Write to us on WhatsApp",
       loading: "Loading the booking engine..."
@@ -101,7 +98,7 @@ export function Book({ lang }: { lang: Language }) {
         {/* Centered Iframe Booking Widget Container */}
         <div 
           ref={widgetRef}
-          className="max-w-5xl w-full bg-white rounded-sm border border-[#2e2624]/10 shadow-sm relative overflow-hidden min-h-[700px] mb-12 flex flex-col items-center justify-center"
+          className="max-w-5xl w-full bg-white rounded-sm border border-[#2e2624]/10 shadow-sm relative overflow-hidden h-[580px] md:h-[850px] mb-12 flex flex-col"
         >
           {iframeLoading && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-white z-10 py-24">
@@ -115,12 +112,12 @@ export function Book({ lang }: { lang: Language }) {
           <iframe
             src={iframeSrc}
             width="100%"
-            height="850"
-            style={{ border: 0, minHeight: "850px" }}
+            height="100%"
+            style={{ border: 0, width: "100%", height: "100%", minHeight: "100%" }}
             onLoad={() => setIframeLoading(false)}
             loading="lazy"
             title="Direct Book Calendar"
-            className="w-full"
+            className="w-full h-full animate-fade-in"
           />
         </div>
 
@@ -130,17 +127,6 @@ export function Book({ lang }: { lang: Language }) {
           <p className="text-[#2e2624]/80 text-base md:text-lg leading-relaxed max-w-xl mx-auto">
             {content.supportText}
           </p>
-
-          <div className="pt-4 border-t border-[#2e2624]/10 max-w-sm mx-auto">
-            <a
-              href="https://www.booking.com/hotel/pt/casa-da-vigia.pt-pt.html?aid=318615&label=Portuguese_Portugal_PT_PT_29562095185-fz7ZSwfgKAwgr6pNdcjmEwS813057965974%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi55497991662%3Atikwl-301940204048%3Alp9219998%3Ali%3Adec%3Adm%3Aag29562095185%3Acmp340207825&sid=17825383f18ceda73b6673d7d6182d50&dest_id=-2168862&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1783068522&srpvid=cfeb3df2da310213&type=total&ucfs=1&"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#8a7657] hover:text-[#2e2624] text-sm underline transition-colors font-medium inline-block"
-            >
-              {content.bookingText}
-            </a>
-          </div>
         </div>
       </main>
     </>

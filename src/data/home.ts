@@ -6,16 +6,16 @@ export const homeData = {
     },
     hero: {
       h1: "Cinco casas privadas no Alentejo. Sem ruído, sem itinerários, sem partilhar.",
-      subtitle: "Parque Natural Serra de S. Mamede · A 4 horas de Madrid",
+      subtitle: "Parque Natural da Serra de S. Mamede. A 2h de Lisboa e 4h de Madrid.",
       cta1: "Ver as casas",
       cta2: "Reservar diretamente"
     },
     casas: {
       items: [
         { id: "casa-sol", name: "Casa Sol", capacity: "Para quatro. A mais luminosa. Vistas diretas para o parque.", image: "https://www.vigias.pt/fotos/CASA_SOL/Vigias-LCQ_065.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_SOL/Vigias-LCQ_613.jpg", link: "/pt/casas/casa-sol" },
-        { id: "casa-gaio", name: "Casa Gaio", capacity: "Para dois. Completamente integrada no sobreiral. Privacidade total.", image: "https://vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_170.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_107.jpg", link: "/pt/casas/casa-gaio" },
-        { id: "casa-cal", name: "Casa Cal", capacity: "Para seis. Arquitetura tradicional alentejana. Cal branca e luz filtrada.", image: "https://www.vigias.pt/fotos/CASA_CAL/IMG_3149.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_CAL/IMG_2769.jpg", link: "/pt/casas/casa-cal" },
-        { id: "casa-feto", name: "Casa Feto", capacity: "Para quatro. Num ponto alto, isolado e sereno da herdade. Horizonte sem limites.", image: "https://vigias.pt/fotos/CASA_FETO/CASA_FETO00001.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_FETO/CASA_FETO00009.jpg", link: "/pt/casas/casa-feto" },
+        { id: "casa-gaio", name: "Casa Gaio", capacity: "Completamente integrado no montado. Privacidade total.", image: "https://vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_170.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_GAIO/Vigias-LCQ_107.jpg", link: "/pt/casas/casa-gaio" },
+        { id: "casa-cal", name: "Casa Cal", capacity: "Para seis. Design moderno e minimalista. Grande abertura para a paisagem.", image: "https://www.vigias.pt/fotos/CASA_CAL/IMG_3149.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_CAL/IMG_2769.jpg", link: "/pt/casas/casa-cal" },
+        { id: "casa-feto", name: "Casa Feto", capacity: "Para quatro. Num ponto alto, isolado e sereno da propriedade. Horizonte sem limites.", image: "https://vigias.pt/fotos/CASA_FETO/CASA_FETO00001.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_FETO/CASA_FETO00009.jpg", link: "/pt/casas/casa-feto" },
         { id: "casa-ocre", name: "Casa Ocre", capacity: "Para cinco. A casa-mãe. Tons terra e grande abertura para a paisagem.", image: "https://vigias.pt/fotos/CASA_OCRE/CASA_OCRE00_MilkyWay_photography.jpg", hoverImage: "https://www.vigias.pt/fotos/CASA_OCRE/CASA_OCRE00011.jpg", link: "/pt/casas/casa-ocre" }
       ]
     },
@@ -33,7 +33,7 @@ export const homeData = {
     },
     sustentabilidade: {
       title: "Um lugar que cuida o que tem",
-      text: "As Vigias fazem parte do Parque Natural Serra de S. Mamede, um dos espaços naturais mais importantes da Península Ibérica. O compromisso das Vigias com a sustentabilidade traduz-se em decisões concretas: materiais locais na construção e manutenção das casas, gestão responsável da água, apoio a produtores da zona e respeito ativo pela fauna do parque. O montado onde se integram as casas é a paisagem mais icónica do Alentejo. Sobreiros, azinheiras e uma biodiversidade que inclui espécies protegidas como a águia imperial ibérica e o lince ibérico."
+      text: "As Vigias fazem parte do Parque Natural Serra de S. Mamede, um dos espaços naturais mais importantes da Península Ibérica. O compromisso das Vigias com a sustentabilidade traduz-se em decisões concretas: materiais locais na construção e manutenção das casas, gestão responsável da água, apoio a produtores da zona e respeito ativo pela fauna e flora do parque. O montado onde se integram as casas é a paisagem mais icónica do Alentejo. Sobreiros, carvalhos e uma biodiversidade que inclui espécies protegidas como a águia imperial ibérica e o lince ibérico."
     },
     faq: {
       title: "Questões Frequentes sobre Vigias",

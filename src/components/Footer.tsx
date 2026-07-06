@@ -22,16 +22,6 @@ export function Footer({ lang }: { lang: Language }) {
              </div>
           </div>
 
-          {/* TripAdvisor */}
-          <div className="flex flex-col items-center justify-center gap-3">
-             <img src="https://criealgo.pro/vigias/5.png" alt="Tripadvisor" className="h-7 object-contain" />
-             <div className="flex items-center gap-1">
-                {[1,2,3,4,5].map((i) => (
-                   <div key={i} className="w-2.5 h-2.5 bg-[#00aa6c] rounded-full" />
-                ))}
-             </div>
-          </div>
-
           {/* Google */}
           <div className="flex flex-col items-center justify-center gap-3">
              <img src="https://criealgo.pro/vigias/4.png" alt="Google" className="h-4 md:h-5 object-contain mt-1" />

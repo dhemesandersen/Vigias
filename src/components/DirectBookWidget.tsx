@@ -124,14 +124,15 @@ export function DirectBookWidget({
       : `https://direct-book.com/properties/vigiasdirect?locale=${lang || "pt"}&currency=EUR&trackPage=yes&iframe=true&width=1050&height=850`;
 
     return (
-      <div className="w-full mt-12 bg-white rounded-sm overflow-hidden">
+      <div className="w-full mt-12 bg-white rounded-sm overflow-hidden h-[580px] md:h-[850px]">
         <iframe
           src={iframeSrc}
           width="100%"
-          height="850"
-          style={{ border: 0, width: "100%", maxWidth: "100%" }}
+          height="100%"
+          style={{ border: 0, width: "100%", maxWidth: "100%", height: "100%", minHeight: "100%" }}
           loading="lazy"
           title="Direct Book Calendar"
+          className="w-full h-full"
         />
       </div>
     );

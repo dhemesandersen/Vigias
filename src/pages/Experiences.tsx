@@ -24,17 +24,17 @@ const experiencesData = [
     },
     description: {
       pt: [
-        "Percursos pelos trilhos da herdade: dois circuitos marcados, um de 45 minutos e outro de duas horas, que percorrem o sobreiral e chegam até as vigias de pedra do ponto mais alto.",
-        "Avistamento de aves a partir das vigias: a águia imperial ibérica e a águia de Bonelli são habituais na herdade.",
+        "Percursos pelos trilhos da propriedade: dois circuitos marcados, um de 45 minutos e outro de duas horas, que percorrem o montado e chegam até as vigias de pedra do ponto mais alto.",
+        "Avistamento de aves a partir das vigias: a águia imperial ibérica e a águia de Bonelli são habituais na propriedade.",
         "Céu noturno: o parque não tem poluição luminosa. Nas noites de lua nova, o céu tem uma densidade de estrelas difícil de encontrar na Europa."
       ],
       es: [
-        "Rutas por los senderos de la finca: dos circuitos señalizados, uno de 45 minutos y otro de dos horas, que recorren el alcornocal y llegan hasta las vigías de piedra en el punto más alto.",
+        "Rutas por los senderos de la finca: dos circuitos señalizados, uno de 45 minutos y otro de dos horas, que recorren la dehesa y llegan hasta las vigías de piedra en el punto más alto.",
         "Avistamiento de aves desde las vigías: el águila imperial ibérica y el águila de Bonelli son habituales en la finca.",
         "Cielo nocturno: el parque no tiene contaminación lumínica. En las noches de luna nueva, el cielo tiene una densidad de estrellas difícil de encontrar en Europa."
       ],
       en: [
-        "Trails through the estate: two marked circuits, one of 45 minutes and another of two hours, winding through the cork oak forest and reaching the stone observation posts at the highest point.",
+        "Trails through the estate: two marked circuits, one of 45 minutes and another of two hours, winding through the cork oak meadow and reaching the stone observation posts at the highest point.",
         "Birdwatching from the observation posts: the Spanish imperial eagle and Bonelli's eagle are common on the estate.",
         "Night sky: the park is free from light pollution. On new moon nights, the sky displays a density of stars rarely found in Europe."
       ]
@@ -59,22 +59,60 @@ const experiencesData = [
     },
     description: {
       pt: [
-        "Marvão medieval (20 min): aldeia amuralhada a 900 metros de altitude. As muralhas do século XIII estão intactas.",
-        "Castelo de Vide (25 min): centro histórico medieval com a judiaria melhor conservada de Portugal.",
+        "Marvão medieval a 15 minutos: aldeia amuralhada a 900 metros de altitude. As muralhas do século XIII estão intactas.",
+        "Castelo de Vide a 10 minutos: centro histórico medieval com a judiaria melhor conservada de Portugal.",
         "Alegrete (15 min): ruínas do castelo e vistas panorâmicas.",
-        "Ruínas romanas de Ammaia (12 min): escavações em curso. Entrada livre."
+        "Ruínas romanas de Ammaia (12 min): escavações em curso."
       ],
       es: [
-        "Marvão medieval (20 min): pueblo amurallado a 900 metros de altitud. Las murallas del siglo XIII están intactas.",
-        "Castelo de Vide (25 min): centro histórico medieval con la judería mejor conservada de Portugal.",
+        "Marvão medieval a 15 minutos: pueblo amurallado a 900 metros de altitud. Las murallas del siglo XIII están intactas.",
+        "Castelo de Vide a 10 minutos: centro histórico medieval con la judería mejor conservada de Portugal.",
         "Alegrete (15 min): ruinas del castillo y vistas panorámicas.",
-        "Ruinas romanas de Ammaia (12 min): excavaciones en curso. Entrada libre."
+        "Ruinas romanas de Ammaia (12 min): excavaciones en curso."
       ],
       en: [
-        "Medieval Marvão (20 min): walled village at 900 meters altitude. The 13th-century walls are intact.",
-        "Castelo de Vide (25 min): medieval historic center with the best-preserved Jewish quarter in Portugal.",
+        "Medieval Marvão (15 min): walled village at 900 meters altitude. The 13th-century walls are intact.",
+        "Castelo de Vide (10 min): medieval historic center with the best-preserved Jewish quarter in Portugal.",
         "Alegrete (15 min): castle ruins and panoramic views.",
-        "Roman ruins of Ammaia (12 min): ongoing excavations. Free entry."
+        "Roman ruins of Ammaia (12 min): ongoing excavations."
+      ]
+    }
+  },
+  {
+    image: "https://st3.idealista.pt/news/arquivos/styles/amp_1200x675_16_9/public/2024-04/images/portalegre_-_panoramio.jpg?VersionId=s1Bi3DhvCAuA3Lpucswcua4k9W9RbDty&itok=sdvO2jAq",
+    title: {
+      pt: "Portalegre (10 minutos)",
+      es: "Portalegre (10 minutos)",
+      en: "Portalegre (10 minutes away)"
+    },
+    host: {
+      pt: "Património e gastronomia",
+      es: "Patrimonio y gastronomía",
+      en: "Heritage and gastronomy"
+    },
+    tag: {
+      pt: "História",
+      es: "Historia",
+      en: "History"
+    },
+    description: {
+      pt: [
+        "Portalegre (10 minutos) — a cidade dos 7 conventos. Catedral e Manufatura de Tapeçarias. Gastronomia local com vários restaurantes.",
+        "Portalegre fica a cerca de 10 minutos das Vigias e revela uma das faces mais autênticas do Alto Alentejo. Conhecida como a cidade dos 7 conventos, conserva um património histórico discreto, mas muito presente, entre ruas antigas, igrejas, miradouros e edifícios ligados à sua memória conventual.",
+        "A Catedral de Portalegre, a Manufatura de Tapeçarias e o centro histórico merecem uma visita com tempo. A cidade é também uma boa opção para descobrir a gastronomia local, com vários restaurantes onde se encontram sabores tradicionais do Alentejo.",
+        "Perto das Vigias, Portalegre é uma experiência simples e genuína, ideal para quem quer conhecer melhor o território sem se afastar demasiado da tranquilidade da propriedade."
+      ],
+      es: [
+        "Portalegre (10 minutos) — la ciudad de los 7 conventos. Catedral y Manufactura de Tapices. Gastronomía local con varios restaurantes.",
+        "Portalegre se encuentra a unos 10 minutos de Vigias y revela una de las caras más auténticas del Alto Alentejo. Conocida como la ciudad de los 7 conventos, conserva un discreto pero muy presente patrimonio histórico entre calles antiguas, iglesias, miradores y edificios vinculados a su memoria conventual.",
+        "La Catedral de Portalegre, la Manufactura de Tapices y el centro histórico merecen una visita detallada. La ciudad es también una excelente opción para descubrir la gastronomía local, con varios restaurantes donde encontrar los sabores tradicionales del Alentejo.",
+        "Cerca de Vigias, Portalegre es una experiencia sencilla y genuina, ideal para quienes desean conocer mejor el territorio sin alejarse demasiado de la tranquilidad de la propiedad."
+      ],
+      en: [
+        "Portalegre (10 minutes away) — the city of 7 convents. Cathedral and Tapestry Manufacture. Local gastronomy with several restaurants.",
+        "Portalegre is located about 10 minutes from Vigias, revealing one of the most authentic sides of Alto Alentejo. Known as the city of 7 convents, it preserves a discreet yet present historical heritage among ancient streets, churches, viewpoints, and buildings linked to its conventual history.",
+        "The Cathedral of Portalegre, the Tapestry Manufacture, and the historic center deserve a leisurely visit. The city is also a great option to discover local gastronomy, with several restaurants featuring traditional Alentejo flavors.",
+        "Close to Vigias, Portalegre is a simple and genuine experience, ideal for those wanting to explore the region without straying too far from the tranquility of the property."
       ]
     }
   },
@@ -254,7 +292,7 @@ export function Experiences({ lang }: { lang: Language }) {
       title: "Experiências no Alto Alentejo · Caminhadas, aves e gastronomia | Vigias",
       description: "O que fazer a partir das Vigias: percursos pedestres, avistamento de aves, visitas a Marvão e Castelo de Vide, gastronomia local.",
       h1: "O que fazer a partir das Vigias",
-      h2: "As Vigias não organizam experiências. Facilitam-nas. A herdade, o parque e a zona têm o suficiente para vários dias. O que se segue é o que existe, não o que se vende."
+      h2: "As Vigias não organizam experiências. Facilitam-nas. A propriedade, o parque e a zona têm o suficiente para vários dias. O que se segue é o que existe, não o que se vende."
     },
     es: {
       title: "Experiencias en el Alto Alentejo · Senderismo, aves y gastronomía | Vigias",

@@ -63,7 +63,7 @@ const labelTranslations: Record<string, Record<Language, string>> = {
   "Internet": { pt: "Internet", en: "Internet", es: "Internet" },
   "Janelas": { pt: "Janelas", en: "Windows", es: "Ventanas" },
   "Terraço": { pt: "Terraço", en: "Terrace", es: "Terraza" },
-  "Estada mínima": { pt: "Estada mínima", en: "Minimum stay", es: "Estancia mínima" }
+  "Estadia mínima": { pt: "Estadia mínima", en: "Minimum stay", es: "Estancia mínima" }
 };
 
 const valueTranslations: Record<string, Record<Language, string>> = {
@@ -276,8 +276,8 @@ const valueTranslations: Record<string, Record<Language, string>> = {
     en: "Air conditioning, suspended fireplace & underfloor heating", 
     es: "Aire acondicionado, chimenea suspendida y calefacción radiante" 
   },
-  "2 quartos + mezanino": {
-    pt: "2 quartos + mezanino",
+  "2 quartos + mezzanine": {
+    pt: "2 quartos + mezzanine",
     en: "2 bedrooms + mezzanine",
     es: "2 dormitorios + altillo"
   },
@@ -358,7 +358,7 @@ export function SingleHouse({ lang }: { lang: Language }) {
       </section>
 
       {/* House Content */}
-      <section className="py-24 px-6 md:px-12 bg-white">
+      <section className="py-16 md:py-20 px-6 md:px-12 bg-white">
         <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16">
           <div className="flex-1 lg:w-2/3">
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl text-brand-ink mb-6 letter-spacing-tight">{house.h1}</h1>
@@ -465,7 +465,7 @@ export function SingleHouse({ lang }: { lang: Language }) {
 
       {/* Gallery Grid */}
       {((house.galleryImages && house.galleryImages.length > 0) || house.images.length > 1) && (
-        <section className="pb-24 px-6 md:px-12 bg-white">
+        <section className="pb-16 px-6 md:px-12 bg-white">
            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
               {(house.galleryImages || house.images.slice(1)).map((img: string, idx: number) => (
                 <img key={idx} src={img} alt={`Gallery ${idx}`} className="w-full h-auto aspect-[4/3] object-cover rounded-sm bg-zinc-200" />
@@ -475,7 +475,7 @@ export function SingleHouse({ lang }: { lang: Language }) {
       )}
       
       {/* Related Houses */}
-      <section className="py-24 px-6 md:px-12 bg-brand-bg text-center border-t border-brand-ink/5">
+      <section className="py-16 md:py-20 px-6 md:px-12 bg-brand-bg text-center border-t border-brand-ink/5">
          <h3 className="font-serif text-2xl md:text-3xl text-brand-ink mb-12">{t.common.relatedHouses}</h3>
          
          {/* Beautiful responsive grid layout of other 4 houses */}

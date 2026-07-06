@@ -46,21 +46,21 @@ export function About({ lang }: { lang: Language }) {
   const content = {
     pt: {
       seoTitle: "Quem somos · História e sustentabilidade | Vigias Alentejo",
-      seoDesc: "A história das Vigias, uma herdade no Parque Natural Serra de S. Mamede. Cinco casas privadas construídas com materiais locais e respeito pelo ecossistema.",
+      seoDesc: "A história das Vigias, uma propriedade no Parque Natural Serra de S. Mamede. Cinco casas privadas construídas com materiais locais e respeito pelo ecossistema.",
       h1: "Vigias: a história de um lugar que decidiu ficar em silêncio",
       intro: "As Vigias não estão perto do parque natural. Estão dentro dele. Essa diferença muda tudo.",
       sections: {
         historia: {
           title: "A história",
-          text: "A herdade das Vigias leva o nome dos postos de observação de pedra que juncam o monte. Desde a Idade Média, as vigias eram os pontos de onde os habitantes da zona observavam o território. As cinco casas recolhem esse princípio: são lugares de onde olhar a paisagem, não refúgios onde esconder-se dela."
+          text: "A propriedade das Vigias leva o nome dos postos de observação de pedra que juncam o monte. Desde a Idade Média, as vigias eram os pontos de onde os habitantes da zona observavam o território. As cinco casas recolhem esse princípio: são lugares de onde olhar a paisagem, não refúgios onde esconder-se dela."
         },
         porQue: {
           title: "Por que se chama Vigias",
-          text: "No Parque Natural Serra de S. Mamede, as vigias de pedra são estruturas históricas que marcam os pontos mais altos do terreno. A herdade tem várias. São o ponto de partida dos percursos e o lugar de onde a paisagem faz mais sentido."
+          text: "No Parque Natural Serra de S. Mamede, as vigias de pedra são estruturas históricas que marcam os pontos mais altos do terreno. A propriedade tem várias. São o ponto de partida dos percursos e o lugar de onde a paisagem faz mais sentido."
         },
         filosofia: {
           title: "Filosofia",
-          text: "O que não temos faz parte da proposta. As Vigias não têm spa, não têm restaurante, não têm receção com horário. Têm cinco casas privadas, um parque natural ao redor e o tempo que cada hóspede quiser levar. O luxo aqui é a ausência de obrigações."
+          text: "O que não temos faz parte da proposta. As Vigias não têm receção, não têm horário. Têm cinco casas privadas, um parque natural ao redor e o tempo que cada hóspede quiser levar. O luxo aqui é a ausência de obrigações."
         },
         sustentabilidade: {
           title: "Sustentabilidade",
@@ -72,7 +72,7 @@ export function About({ lang }: { lang: Language }) {
           ]
         }
       },
-      keywords: "Palavras-chave SEO utilizadas: história Vigias Alentejo, sustentabilidade alojamento Portugal, eco-luxury Alentejo, herdade parque natural"
+      keywords: "Palavras-chave SEO utilizadas: história Vigias Alentejo, sustentabilidade alojamento Portugal, eco-luxury Alentejo, propriedade parque natural"
     },
     es: {
       seoTitle: "Quiénes somos · Nuestra Historia | Vigias Alentejo",
@@ -102,7 +102,7 @@ export function About({ lang }: { lang: Language }) {
           ]
         }
       },
-      keywords: "Palabras clave SEO utilizadas: historia Vigias Alentejo, sustentabilidad alojamiento Portugal, eco-luxury Alentejo, herdade parque natural"
+      keywords: "Palabras clave SEO utilizadas: historia Vigias Alentejo, sustentabilidad alojamiento Portugal, eco-luxury Alentejo, propiedad parque natural"
     },
     en: {
       seoTitle: "Who we are · Our Story | Vigias Alentejo",
@@ -132,7 +132,7 @@ export function About({ lang }: { lang: Language }) {
           ]
         }
       },
-      keywords: "SEO keywords used: historia Vigias Alentejo, sustentabilidade alojamento Portugal, eco-luxury Alentejo, herdade parque natural"
+      keywords: "SEO keywords used: historia Vigias Alentejo, sustentabilidade alojamento Portugal, eco-luxury Alentejo, propriedade parque natural"
     }
   }[lang];
 
@@ -141,17 +141,21 @@ export function About({ lang }: { lang: Language }) {
       <SEO title={content.seoTitle} description={content.seoDesc} lang={lang} />
       
       {/* Hero Section */}
-      <section className="pt-40 pb-20 px-6 bg-[#E8E6E1]">
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-          <img src="https://criealgo.pro/vigias/vigiaslogo1.png" alt="Vigias" className="h-16 md:h-24 mb-10 object-contain" />
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-[#2e2624] leading-[1.2] max-w-3xl mb-4 font-normal">
+      <section 
+        className="relative pt-36 pb-24 px-6 flex items-center justify-center bg-brand-ink bg-center bg-cover overflow-hidden" 
+        style={{ backgroundImage: "url('https://vigias.pt/fotos/CAMINHOS_VIGIAS/VigiasLCQ_206.jpg')" }}
+      >
+        <div className="absolute inset-0 bg-brand-ink/50 mix-blend-multiply"></div>
+        <div className="absolute inset-0 bg-black/30"></div>
+        <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-white leading-[1.2] max-w-3xl mb-4 font-normal tracking-tight">
              {content.h1}
           </h1>
         </div>
       </section>
 
       {/* Block 1 - A História & Por Que se Chama Vigias */}
-      <section className="py-20 md:py-32 px-6 md:px-12 bg-white border-b border-brand-ink/5">
+      <section className="py-12 md:py-16 px-6 md:px-12 bg-white border-b border-brand-ink/5">
          <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
                
@@ -177,7 +181,7 @@ export function About({ lang }: { lang: Language }) {
                </div>
 
                {/* Right Column - Por que se chama Vigias */}
-               <div className="w-full flex flex-col lg:pt-24">
+               <div className="w-full flex flex-col lg:pt-16">
                   <span className="text-xs uppercase tracking-[0.2em] font-medium text-brand-olive mb-4">02 / HERANÇA</span>
                   <h2 className="font-serif text-4xl md:text-5xl text-[#2e2624] mb-8 font-normal leading-tight">
                     {content.sections.porQue.title}
@@ -199,7 +203,7 @@ export function About({ lang }: { lang: Language }) {
             </div>
 
             {/* Horizontal Video Banner */}
-            <div className="w-full mt-24 aspect-video md:aspect-[21/9] max-h-[550px] bg-gray-100 overflow-hidden relative border border-brand-ink/5 shadow-sm">
+            <div className="w-full mt-16 aspect-video md:aspect-[21/9] max-h-[550px] bg-gray-100 overflow-hidden relative border border-brand-ink/5 shadow-sm">
                <YoutubeBackground 
                  videoId="IJYMuDc7Gto"
                  startSeconds={63}
@@ -222,21 +226,21 @@ export function About({ lang }: { lang: Language }) {
       </section>
 
       {/* Block 2 - Filosofia (Large serif callout) */}
-      <section className="py-24 md:py-36 px-6 md:px-12 bg-[#F5F4F0] border-b border-brand-ink/5 relative overflow-hidden">
+      <section className="py-12 md:py-16 px-6 md:px-12 bg-[#F5F4F0] border-b border-brand-ink/5 relative overflow-hidden">
          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-olive/5 rounded-full blur-3xl pointer-events-none -translate-y-12 translate-x-12" />
          <div className="max-w-4xl mx-auto text-center relative z-10">
             <span className="text-xs uppercase tracking-[0.3em] font-medium text-brand-olive mb-6 block">03 / FILOSOFIA</span>
-            <h2 className="font-serif text-3xl md:text-5xl text-[#2e2624] mb-10 font-normal leading-relaxed italic max-w-3xl mx-auto">
+            <p className="font-serif text-lg sm:text-xl md:text-2xl lg:text-[28px] text-[#2e2624] mb-10 font-normal leading-relaxed italic max-w-3xl mx-auto">
               "{content.sections.filosofia.text}"
-            </h2>
+            </p>
             <div className="w-12 h-[1px] bg-brand-olive/30 mx-auto" />
          </div>
       </section>
 
       {/* Block 3 - Sustentabilidade (Bespoke layout) */}
-      <section ref={sustainabilityRef} id="sustainability" className="py-24 md:py-32 px-6 md:px-12 bg-white scroll-mt-20">
+      <section ref={sustainabilityRef} id="sustainability" className="py-16 md:py-20 px-6 md:px-12 bg-white scroll-mt-20">
          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-12">
                <span className="text-xs uppercase tracking-[0.2em] font-medium text-brand-olive mb-4 block">04 / SUSTENTABILIDADE</span>
                <h2 className="font-serif text-4xl md:text-5xl text-[#2e2624] font-normal">
                  {content.sections.sustentabilidade.title}
@@ -273,12 +277,12 @@ export function About({ lang }: { lang: Language }) {
       </section>
 
       {/* Static CTA Section */}
-      <section className="py-24 px-6 bg-brand-bg text-center border-t border-brand-ink/5">
-        <div className="max-w-2xl mx-auto space-y-6">
+      <section className="py-12 md:py-16 px-6 bg-brand-bg text-center border-t border-brand-ink/5">
+        <div className="max-w-2xl mx-auto space-y-4">
           <h3 className="font-serif text-3xl md:text-4xl text-brand-ink font-light tracking-wide leading-tight">
             {lang === 'pt' ? 'Conheça as nossas casas' : lang === 'es' ? 'Conozca nuestras casas' : 'Discover our houses'}
           </h3>
-          <div className="pt-4">
+          <div className="pt-2">
             <Link 
               to={r.houses} 
               className="inline-block bg-brand-ink text-brand-bg py-4 px-10 text-xs uppercase tracking-widest font-medium hover:bg-brand-ink/90 hover:shadow-lg transition-all duration-300 rounded-xs"
