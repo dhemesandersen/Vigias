@@ -1,7 +1,7 @@
 import { Language, getRoutes, getTranslation } from "../lib/i18n";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router-dom";
-import { blogData } from "../data/blog";
+import { useBlogPosts } from "../lib/wpBlog";
 
 export function BlogList({ lang }: { lang: Language }) {
   const seo = {
@@ -27,7 +27,7 @@ export function BlogList({ lang }: { lang: Language }) {
 
   const r = getRoutes(lang);
   const t = getTranslation(lang);
-  const posts = blogData[lang];
+  const { posts } = useBlogPosts(lang);
 
   return (
     <>
@@ -50,6 +50,7 @@ export function BlogList({ lang }: { lang: Language }) {
                        <img 
                          src={post.image} 
                          alt={post.title} 
+                         referrerPolicy="no-referrer"
                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
                        />
                      )}

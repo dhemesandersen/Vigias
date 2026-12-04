@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Language, getRoutes, getTranslation } from "../lib/i18n";
-import { blogData } from "../data/blog";
+import { useBlogPosts } from "../lib/wpBlog";
 import { SEO } from "../components/SEO";
 
 const blogIllustrations: Record<string, { url: string; caption: Record<Language, string> }[]> = {
@@ -84,10 +84,13 @@ export function BlogPost({ lang }: { lang: Language }) {
   const r = getRoutes(lang);
   const t = getTranslation(lang);
   
-  const posts = blogData[lang];
+  const { posts, loading } = useBlogPosts(lang);
   const post = posts.find(p => p.slug === slug);
 
   if (!post) {
+    if (loading) {
+      return <section className="pt-24 pb-24 px-4 bg-warm-white min-h-[70vh]" aria-busy="true" />;
+    }
     return <Navigate to={r.blog} />;
   }
 
@@ -95,7 +98,7 @@ export function BlogPost({ lang }: { lang: Language }) {
   const otherPosts = posts.filter(p => p.slug !== post.slug).slice(0, 2);
 
   // Filter content to exclude "Ligações Recomendadas" sections
-  const rawBlocks = post.content.split("\n\n");
+  const rawBlocks = post.html ? [] : (post.content || "").split("\n\n");
   const cleanBlocks: string[] = [];
   for (const block of rawBlocks) {
     const trimmed = block.trim();
@@ -137,6 +140,9 @@ export function BlogPost({ lang }: { lang: Language }) {
           
           <div className="prose prose-stone max-w-none text-olive-800 font-sans leading-relaxed text-lg mb-16 animate-fade-in">
              <p className="lead text-lg sm:text-xl text-stone-500 font-serif italic mb-8 leading-relaxed border-l-2 border-olive-900/40 pl-6">{post.summary}</p>
+             {post.html ? (
+               <div className="vigias-wp-content text-stone-700" dangerouslySetInnerHTML={{ __html: post.html }} />
+             ) : (
              <div className="space-y-6 text-stone-700">
                 {cleanBlocks.map((block, idx) => {
                   const trimmed = block.trim();
@@ -225,6 +231,7 @@ export function BlogPost({ lang }: { lang: Language }) {
                   );
                 })}
              </div>
+             )}
           </div>
           
           <div className="border-t border-stone-200 pt-10 flex flex-col items-center">

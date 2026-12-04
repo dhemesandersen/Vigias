@@ -98,3 +98,18 @@
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
   }
 }
+
+/* Conteúdo dos artigos vindos do WordPress (vigias.pt/blog/), com o mesmo aspeto dos artigos antigos */
+.vigias-wp-content > * + * { margin-top: 1.5rem; }
+.vigias-wp-content h2 { @apply font-serif text-xl sm:text-2xl text-olive-900 mt-10 mb-5 font-semibold border-b border-stone-200/60 pb-2; }
+.vigias-wp-content h3 { @apply font-serif text-xl text-olive-900 mt-8 mb-4 font-semibold; }
+.vigias-wp-content p { @apply leading-relaxed text-stone-700 text-[16px] sm:text-[17px]; }
+.vigias-wp-content ul { @apply list-disc pl-6 space-y-2.5 my-5 text-stone-700; }
+.vigias-wp-content ol { @apply list-decimal pl-6 space-y-2.5 my-5 text-stone-700; }
+.vigias-wp-content li { @apply leading-relaxed; }
+.vigias-wp-content a { @apply underline underline-offset-4 hover:text-olive-700; }
+.vigias-wp-content blockquote { @apply border-l-2 border-olive-900/40 pl-6 font-serif italic text-stone-500; }
+.vigias-wp-content figure { @apply my-10; }
+.vigias-wp-content figure img { @apply w-full aspect-[16/10] object-cover rounded-md bg-stone-100; }
+.vigias-wp-content figcaption { @apply text-stone-500 text-sm italic mt-3 text-center max-w-2xl mx-auto leading-relaxed border-b border-stone-200/40 pb-6; }
+.vigias-wp-content img { @apply max-w-full h-auto rounded-md; }
