@@ -1,3 +1,4 @@
+import { homeFaq } from "../lib/schema";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Language, getRoutes } from "../lib/i18n";
@@ -137,7 +138,7 @@ export function Home({ lang }: { lang: Language }) {
 
   return (
     <>
-      <SEO title={data.seo.title} description={data.seo.description} lang={lang} />
+      <SEO title={data.seo.title} description={data.seo.description} lang={lang} schema={[homeFaq(lang)]} />
       
       {/* Bloco 1 - Hero */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden bg-brand-ink">

@@ -1,3 +1,4 @@
+import { housesList } from "../lib/schema";
 import { Link } from "react-router-dom";
 import { Language, getRoutes, getTranslation } from "../lib/i18n";
 import { SEO } from "../components/SEO";
@@ -33,7 +34,7 @@ export function HousesList({ lang }: { lang: Language }) {
 
   return (
     <>
-      <SEO title={seo.title} description={seo.description} lang={lang} />
+      <SEO title={seo.title} description={seo.description} lang={lang} pageType="CollectionPage" crumb={lang === "en" ? "Houses" : "Casas"} schema={[housesList(lang)]} />
       
       <div className="pt-16 pb-24 px-4 sm:px-6 lg:px-8 bg-warm-white">
         <div className="max-w-7xl mx-auto text-center mb-16">

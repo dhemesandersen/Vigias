@@ -155,3 +155,12 @@ add_action('rest_api_init', function () {
 		},
 	]);
 });
+
+/* Motores de busca: o conteúdo público é o do site (vigias.pt/xx/blog/), servido por vigias-seo.php.
+   O sitemap do WordPress fica desligado porque apontaria para endereços redirecionados. */
+add_filter('wp_sitemaps_enabled', '__return_false');
+add_action('init', function () {
+	if (get_option('blog_public') !== '1') {
+		update_option('blog_public', '1');
+	}
+});

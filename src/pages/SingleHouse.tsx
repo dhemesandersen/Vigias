@@ -1,3 +1,4 @@
+import { houseSchema } from "../lib/schema";
 import { useParams, Link } from "react-router-dom";
 import { Language, getRoutes, getTranslation } from "../lib/i18n";
 import { houseData } from "../data/houses";
@@ -306,7 +307,7 @@ export function SingleHouse({ lang }: { lang: Language }) {
 
   return (
     <>
-      <SEO title={house.seo.title} description={house.seo.description} lang={lang} />
+      <SEO title={house.seo.title} description={house.seo.description} lang={lang} image={house.images?.[0]} crumb={house.h1} schema={[houseSchema(lang, id || "")]} />
       
       {/* Hero Image Slider */}
       <section className="relative h-[65vh] bg-brand-ink overflow-hidden">

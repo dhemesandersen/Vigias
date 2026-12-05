@@ -1,14 +1,25 @@
 import { Helmet } from "react-helmet-async";
 import { Language, routes, languages } from "../lib/i18n";
 import { useLocation } from "react-router-dom";
+import { organization, website, breadcrumbs, OG_LOCALE, HREFLANG, DEFAULT_IMAGE } from "../lib/schema";
 
 interface SEOProps {
   title: string;
   description: string;
   lang: Language;
+  /** Imagem para partilhas (Open Graph). */
+  image?: string;
+  /** Tipo Open Graph: website ou article. */
+  ogType?: "website" | "article";
+  /** Tipo schema.org da página (WebPage, ContactPage, AboutPage, CollectionPage...). */
+  pageType?: string;
+  /** Nós schema.org extra desta página (FAQ, casa, artigo...). */
+  schema?: (Record<string, unknown> | null | undefined)[];
+  /** Nome curto para o último nível do breadcrumb. */
+  crumb?: string;
 }
 
-export function SEO({ title, description, lang }: SEOProps) {
+export function SEO({ title, description, lang, image, ogType = "website", pageType = "WebPage", schema = [], crumb }: SEOProps) {
   const location = useLocation();
   const baseUrl = "https://vigias.pt";
   
@@ -64,6 +75,41 @@ export function SEO({ title, description, lang }: SEOProps) {
         />
         
         <link rel="canonical" href={`${baseUrl}${canonicalPath}`} />
+
+        {/* Partilhas (Open Graph / Twitter) */}
+        <meta property="og:locale" content={OG_LOCALE[lang]} />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={`${baseUrl}${canonicalPath}`} />
+        <meta property="og:image" content={image || DEFAULT_IMAGE} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image || DEFAULT_IMAGE} />
+
+        {/* Dados estruturados (schema.org) */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              website(lang),
+              organization(lang),
+              {
+                "@type": pageType,
+                "@id": `${baseUrl}${canonicalPath}#webpage`,
+                url: `${baseUrl}${canonicalPath}`,
+                name: title,
+                description,
+                inLanguage: HREFLANG[lang],
+                isPartOf: { "@id": `${baseUrl}/#website` },
+                about: { "@id": `${baseUrl}/#organization` },
+                primaryImageOfPage: image || DEFAULT_IMAGE,
+              },
+              breadcrumbs(lang, canonicalPath, crumb || title.split(/\s[|·]\s/)[0]),
+              ...schema,
+            ].filter(Boolean),
+          })}
+        </script>
     </Helmet>
   );
 }

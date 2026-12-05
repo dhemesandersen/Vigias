@@ -29,7 +29,7 @@ export function Contact({ lang }: { lang: Language }) {
 
   return (
     <>
-      <SEO title={seo.title} description={seo.description} lang={lang} />
+      <SEO title={seo.title} description={seo.description} lang={lang} pageType="ContactPage" />
       
       <section className="pt-24 pb-16 px-4 bg-cream-200 min-h-[70vh]">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-16">

@@ -54,6 +54,15 @@ Options -MultiViews
   RewriteRule ^es/vigias\.(html|php)$ es/vigias [R=301,NC,L]
   RewriteRule ^es/contacto\.(html|php)$ es/contacto [R=301,NC,L]
 
+  # SEO, GEO, AEO e LLMO: sitemap, guia para IAs e blog com conteúdo no HTML (servidos pelo WordPress em /blog/)
+  RewriteRule ^sitemap\.xml$ blog/vigias-seo.php?type=sitemap [L,QSA]
+  RewriteRule ^llms\.txt$ blog/vigias-seo.php?type=llms [L,QSA]
+  RewriteRule ^(pt|es|en)/blog/?$ blog/vigias-seo.php?type=page&lang=$1 [L,QSA]
+  RewriteRule ^(pt|es|en)/blog/([a-z0-9-]+)/?$ blog/vigias-seo.php?type=page&lang=$1&slug=$2 [L,QSA]
+
+  # As páginas pré-renderizadas (dist/<língua>/<página>/index.html) são servidas como pastas normais.
+  DirectoryIndex index.html index.php
+
   # Prevent rewriting of static asset files entirely to preserve caching headers
   RewriteRule \.(js|css|gif|jpe?g|png|ico|svg|woff2?|webp|pdf|txt)$ - [L]
   

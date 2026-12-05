@@ -1,3 +1,4 @@
+import { SITE, HREFLANG } from "../lib/schema";
 import * as React from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Language, getRoutes, getTranslation } from "../lib/i18n";
@@ -117,7 +118,20 @@ export function BlogPost({ lang }: { lang: Language }) {
 
   return (
     <>
-      <SEO title={post.seo.title} description={post.seo.description} lang={lang} />
+      <SEO title={post.seo.title} description={post.seo.description} lang={lang} ogType="article" image={post.image} crumb={post.title} schema={[{
+        "@type": "BlogPosting",
+        "@id": `${SITE}${r.blog}${post.slug}/#article`,
+        headline: post.title,
+        description: post.seo.description,
+        image: post.image ? [post.image] : undefined,
+        datePublished: post.date,
+        inLanguage: HREFLANG[lang],
+        author: { "@id": `${SITE}/#organization` },
+        publisher: { "@id": `${SITE}/#organization` },
+        mainEntityOfPage: `${SITE}${r.blog}${post.slug}/`,
+        isPartOf: { "@id": `${SITE}${r.blog}#blog` },
+        speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".lead"] },
+      }]} />
       
       <article className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-warm-white">
         <div className="max-w-3xl mx-auto">

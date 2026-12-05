@@ -1,3 +1,4 @@
+import { SITE, HREFLANG } from "../lib/schema";
 import { Language, getRoutes, getTranslation } from "../lib/i18n";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router-dom";
@@ -31,7 +32,15 @@ export function BlogList({ lang }: { lang: Language }) {
 
   return (
     <>
-      <SEO title={seo.title} description={seo.description} lang={lang} />
+      <SEO title={seo.title} description={seo.description} lang={lang} pageType="CollectionPage" crumb="Blog" image={posts[0]?.image} schema={[{
+        "@type": "Blog",
+        "@id": `${SITE}${r.blog}#blog`,
+        name: seo.h1,
+        url: `${SITE}${r.blog}`,
+        inLanguage: HREFLANG[lang],
+        publisher: { "@id": `${SITE}/#organization` },
+        blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE}${r.blog}${p.slug}/`, image: p.image })),
+      }]} />
       
       <section className="pt-24 pb-24 px-4 sm:px-6 lg:px-8 bg-warm-white min-h-[70vh]">
         <div className="max-w-4xl mx-auto text-center mb-16">

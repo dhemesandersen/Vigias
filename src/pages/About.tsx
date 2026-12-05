@@ -138,7 +138,7 @@ export function About({ lang }: { lang: Language }) {
 
   return (
     <>
-      <SEO title={content.seoTitle} description={content.seoDesc} lang={lang} />
+      <SEO title={content.seoTitle} description={content.seoDesc} lang={lang} pageType="AboutPage" />
       
       {/* Hero Section */}
       <section 

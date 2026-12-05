@@ -12,6 +12,7 @@ export type BlogPostItem = {
   html?: string;
   /** Artigo antigo (fallback local): texto em markdown simples. */
   content?: string;
+  date?: string;
 };
 
 // Os artigos são geridos no WordPress em vigias.pt/blog/.
